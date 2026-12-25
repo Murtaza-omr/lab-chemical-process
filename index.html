@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 18 — مختبر هندسة العمليات الكيميائية | Chemical Process Engineering Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي: حركية مفاعلات أرينيوس PFR/CSTR، وميض بنزين/تولوين براؤول وراخفورد–رايس، تقطير McCabe–Thiele، إعادة تدوير مع تطهير، سرير محشو إرغون، وانحدار أرينيوس من CSV — محسوب لحظياً بحدود نموذج موثقة. Interactive university lab: Arrhenius PFR/CSTR kinetics, benzene/toluene Raoult flash, McCabe–Thiele distillation, recycle with purge, Ergun packed bed, Arrhenius CSV regression — computed live with documented limits.">
+<meta name="author" content="Developer Mortada">
+<meta property="og:title" content="LAB 18 — Chemical Process Engineering Lab">
+<meta property="og:description" content="MURTAZA ENGINEERING &amp; TECHNOLOGY LABS — Developer: MURTAZA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-chemical-process/">
+<style>
+
+:root{--bg:#050b18;--bg2:#0a1428;--card:#0d1a33;--card2:#101f3d;--ink:#eaf4ff;--mut:#9db8d8;--em:#34ffb2;--ice:#38e1ff;--vio:#8a7dff;--pink:#ff5ea8;--warn:#ffd166;--bad:#ff6b6b;--line:rgba(56,225,255,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(138,125,255,.22),transparent 60%),radial-gradient(1000px 500px at 10% 0%,rgba(52,255,178,.14),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px;position:relative;z-index:1}
+header.hero{padding:34px 0 10px;text-align:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--em);font-size:.82rem}
+h1{font-size:clamp(1.6rem,5vw,2.9rem);margin:.25em 0 .15em;line-height:1.3}
+.sub{color:var(--mut);max-width:880px;margin:0 auto}
+.dev{font-weight:800;color:var(--ice)}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.btn,button.act,label.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover,button.act:hover,label.act:hover{background:rgba(56,225,255,.18)}
+button.act.primary{background:linear-gradient(90deg,rgba(52,255,178,.25),rgba(56,225,255,.25))}
+.langbar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.langbar button{min-width:88px}
+.langbar button[aria-pressed="true"]{background:rgba(52,255,178,.28);border-color:var(--em)}
+section{margin-top:34px}
+h2{font-size:clamp(1.3rem,3.4vw,1.9rem);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:940px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;min-height:104px}
+.kpi .kl{color:var(--mut);font-size:.86rem;font-weight:700}
+.kpi .kv{font-size:clamp(1.02rem,4.2vw,1.45rem);font-weight:900;color:var(--em);direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word;overflow-wrap:anywhere;line-height:1.3}
+.kpi.warn{border-color:rgba(255,209,102,.75)}.kpi.warn .kv{color:var(--warn)}
+.kpi.bad{border-color:rgba(255,107,107,.8)}.kpi.bad .kv{color:var(--bad)}
+.kpi .ku{color:var(--ice);font-size:.85rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2>*{min-width:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px 16px}
+.ctl label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.ctl .row{display:flex;align-items:center;gap:8px}
+.ctl input[type=number],.ctl input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem;direction:ltr}
+.ctl select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem}
+.ctl .unit{color:var(--mut);font-size:.85rem;white-space:nowrap}
+textarea{width:100%;min-height:110px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.results{margin-top:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(56,225,255,.16);text-align:start;vertical-align:top}
+th{color:var(--ice)}
+td.v{font-weight:800;color:var(--em);direction:ltr;text-align:end;white-space:nowrap;unicode-bidi:isolate}
+html[dir=ltr] td.v{text-align:right}
+.warnbox{margin-top:12px;display:grid;gap:8px}
+.warn{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.1);color:#ffe9b0;border-radius:12px;padding:10px 12px;font-weight:700}
+.warn.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.1);color:#ffc4c4}
+.warn.ok{border-color:rgba(52,255,178,.5);background:rgba(52,255,178,.08);color:#c9ffe9}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.65);border:1px solid var(--line);border-radius:16px;direction:ltr}
+.figcap{color:var(--mut);font-size:.9rem;margin-top:6px}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(4,10,26,.6);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.filewrap{position:relative;display:inline-flex}
+.filewrap input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.filewrap input[type=file]:focus-visible+label{outline:3px solid var(--em);outline-offset:2px}
+#eventLog{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+#eventLog li{border:1px solid rgba(56,225,255,.18);border-radius:10px;padding:7px 10px;color:var(--mut);font-size:.92rem}
+#eventLog b{color:var(--ice)}
+footer{margin-top:44px;text-align:center;color:var(--mut)}
+footer .card{padding:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#ff9a9a,#f43f3f 45%,#b3001b 100%);box-shadow:0 12px 34px rgba(244,63,63,.5);cursor:pointer;z-index:60;padding:0}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:6px;height:8px;background:#141414;border-radius:50%;left:3.5px;top:4.5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:18px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:linear-gradient(180deg,#12244a,#0a1730);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:61;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:900}
+#sabHead button{background:none;border:none;color:var(--ink);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:12px 14px;overflow-y:auto;display:grid;gap:8px;flex:1}
+.msg{border-radius:14px;padding:9px 12px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,225,255,.12);justify-self:start}
+.msg.user{background:rgba(52,255,178,.18);justify-self:end}
+#sabQuick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#sabQuick button{border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:44px;font-size:.85rem}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:8px 10px;font-size:1rem}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.card{padding:14px}table{min-width:250px}footer a{display:inline-block;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+label.ctl{display:block}label.ctl>span:first-child{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.45);border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.tablewrap{overflow-x:auto}h3{margin:22px 0 8px}
+td.v{white-space:normal!important;overflow-wrap:anywhere}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+.filewrap:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.howto{margin-top:16px}.howto ol{margin:8px 0;padding-inline-start:22px;color:var(--mut)}
+
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:.16em;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:270px;margin-inline:10px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;filter:saturate(1.7) brightness(1.6)}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 18</div>
+<h1 data-ar="مختبر هندسة العمليات الكيميائية" data-en="Chemical Process Engineering Lab">مختبر هندسة العمليات الكيميائية</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: حركية مفاعلات أرينيوس وتحويل PFR وCSTR ودفعة تحليلياً، توازن بخار–سائل ووميض بنزين/تولوين بقانون راؤول وراخفورد–رايس، تقطير ثنائي McCabe–Thiele بدرج مراحل فعلي وحدّي Fenske وRmin، موازنة إعادة تدوير مع تطهير، هبوط ضغط سرير محشو بإرغون، وانحدار أرينيوس من CSV قياساتك — النماذج المثالية موسومة وحدودها موثقة، بلا ادعاء قياسات حقيقية." data-en="An interactive university lab with real calculations: Arrhenius reactor kinetics with analytical PFR, CSTR and batch conversion, benzene/toluene vapour–liquid flash by Raoult and Rachford–Rice, binary McCabe–Thiele distillation with actual stage stepping plus Fenske and Rmin limits, recycle-with-purge balance, Ergun packed-bed pressure drop, and Arrhenius regression from your CSV — ideal models are labelled, limits documented, and no real measurements are claimed.">مختبر جامعي تفاعلي بحسابات حقيقية: حركية مفاعلات، وميض بخار–سائل، تقطير McCabe–Thiele، إعادة تدوير، وسرير محشو — نماذج مثالية موسومة وحدود موثقة.</p>
+<p class="dev" data-ar="المطور مرتضى / Developer Mortada · Developer: MURTAZA" data-en="Developer Mortada / المطور مرتضى · Developer: MURTAZA">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<nav class="top" aria-label="أقسام المختبر" data-ar-label="أقسام المختبر" data-en-label="Lab sections">
+<a class="btn" href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a class="btn" href="#reactor" data-ar="المفاعلات" data-en="Reactors">المفاعلات</a>
+<a class="btn" href="#flash" data-ar="الوميض VLE" data-en="Flash VLE">الوميض VLE</a>
+<a class="btn" href="#distill" data-ar="التقطير" data-en="Distillation">التقطير</a>
+<a class="btn" href="#recycle" data-ar="التدوير والسرير" data-en="Recycle &amp; bed">التدوير والسرير</a>
+<a class="btn" href="#data" data-ar="CSV أرينيوس" data-en="Arrhenius CSV">CSV أرينيوس</a>
+<a class="btn" href="#theory" data-ar="النظرية والحدود" data-en="Theory &amp; limits">النظرية والحدود</a>
+<a class="btn" href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a>
+</nav>
+<div class="langbar" role="group" aria-label="اللغة" data-ar-label="اللغة" data-en-label="Language">
+<button type="button" class="act" id="langAr" aria-pressed="true">العربية</button>
+<button type="button" class="act" id="langEn" aria-pressed="false">English</button>
+</div>
+</header>
+
+<section id="dashboard">
+<h2 data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</h2>
+<p class="lead" data-ar="14 مؤشراً محسوباً لحظياً من وحدات المفاعل والوميض والتقطير وإعادة التدوير والسرير المحشو أدناه — غيّر قيم الوحدات وستتحدث اللوحة والرسوم فوراً. لا أرقام زينة." data-en="14 indicators computed live from the reactor, flash, distillation, recycle and packed-bed modules below — change module values and the dashboard and charts update instantly. No decorative numbers.">14 مؤشراً محسوباً لحظياً — غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً.</p>
+<div class="kpis" id="kpis"></div>
+<div class="card howto">
+<h3 data-ar="طريقة الاستخدام" data-en="How to use">طريقة الاستخدام</h3>
+<ol>
+<li data-ar="ابدأ من لوحة التحكم: 14 مؤشراً حياً من الوحدات الخمس." data-en="Start at the dashboard: 14 live indicators from the five modules.">ابدأ من لوحة التحكم: 14 مؤشراً حياً من الوحدات الخمس.</li>
+<li data-ar="عدّل حرارة المفاعل وطاقة التنشيط وراقب ثابت المعدل وتحويل PFR مقابل CSTR — أرينيوس يجعل الحرارة أقوى مقبض." data-en="Edit reactor temperature and activation energy and watch the rate constant and PFR vs CSTR conversion — Arrhenius makes temperature the strongest lever.">عدّل حرارة المفاعل وطاقة التنشيط وراقب تحويل PFR مقابل CSTR.</li>
+<li data-ar="غيّر حرارة وضغط الوميض لخليط بنزين/تولوين وراقب كسر البخار وتركيبي السائل والبخار." data-en="Change flash temperature and pressure for benzene/toluene and watch vapour fraction and liquid/vapour compositions.">غيّر حرارة وضغط الوميض وراقب كسر البخار والتراكيب.</li>
+<li data-ar="ارفع نسبة الارتجاع في التقطير وراقب عدد المراحل يقترب من حد Fenske الأدنى — وتحت Rmin لا حل." data-en="Raise the reflux ratio in distillation and watch stages approach the Fenske minimum — below Rmin there is no solution.">ارفع نسبة الارتجاع وراقب عدد المراحل.</li>
+<li data-ar="جرّب إعادة التدوير مع التطهير: التحويل الكلي يتجاوز تحويل المرور الواحد، لكن التطهير يرمي مادة لم تتفاعل." data-en="Try recycle with purge: overall conversion beats per-pass conversion, but purge throws away unreacted material.">جرّب إعادة التدوير مع التطهير.</li>
+<li data-ar="استورد CSV ثابت معدل (temp_k,k_value) لاستخراج طاقة التنشيط من انحدار أرينيوس، وصدّر CSV/JSON، واسأل صابونة AI عن بياناتك الحية." data-en="Import a rate-constant CSV (temp_k,k_value) to extract activation energy from an Arrhenius regression, export CSV/JSON, and ask Sabouna AI about your live data.">استورد CSV لاستخراج طاقة التنشيط، وصدّر النتائج، واسأل صابونة AI.</li>
+</ol>
+<div class="btnrow">
+<button type="button" class="act primary" id="exportCsv" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button type="button" class="act" id="exportJson" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+</div>
+</div>
+</section>
+
+<section id="reactor">
+<h2 data-ar="١ · حركية المفاعلات: أرينيوس وPFR وCSTR ودفعة" data-en="1 · Reactor kinetics: Arrhenius, PFR, CSTR &amp; batch">١ · حركية المفاعلات: أرينيوس وPFR وCSTR ودفعة</h2>
+<p class="lead" data-ar="تفاعل A ← منتجات بمعدل ‎−rA = k·CAⁿ‎ وثابت أرينيوس ‎k = A·exp(−Ea/RT)‎. التحويل تحليلي دقيق للرتب 0 و1 و2 في المفاعلات المثالية الثلاثة عند كثافة ثابتة، مع عدد دامكولر وارتفاع حرارة أدياباتي تقريبي موسوم. وحدات A تتبع رتبة التفاعل والزمن بالدقيقة." data-en="Reaction A → products with rate −rA = k·CAⁿ and Arrhenius k = A·exp(−Ea/RT). Conversion is exact and analytical for orders 0, 1 and 2 in the three ideal reactors at constant density, with Damköhler number and a labelled approximate adiabatic temperature rise. Units of A follow the reaction order; time is in minutes.">تفاعل A ← منتجات بمعدل −rA = k·CAⁿ وثابت أرينيوس. التحويل تحليلي دقيق للرتب 0 و1 و2.</p>
+<div class="card">
+<div class="controls">
+<label class="ctl"><span data-ar="تركيز التغذية CA0" data-en="Feed concentration CA0">تركيز التغذية CA0</span><span class="row"><input id="rCA0" type="number" step="any" value="2" aria-label="Feed concentration CA0"><span class="unit">mol/L</span></span></label><label class="ctl"><span data-ar="التدفق الحجمي q" data-en="Volumetric flow q">التدفق الحجمي q</span><span class="row"><input id="rQ" type="number" step="any" value="10" aria-label="Volumetric flow q"><span class="unit">L/min</span></span></label><label class="ctl"><span data-ar="حجم المفاعل V" data-en="Reactor volume V">حجم المفاعل V</span><span class="row"><input id="rV" type="number" step="any" value="500" aria-label="Reactor volume V"><span class="unit">L</span></span></label><label class="ctl"><span data-ar="عامل ما قبل الأس A" data-en="Pre-exponential A">عامل ما قبل الأس A</span><span class="row"><input id="rA" type="number" step="any" value="3e9" aria-label="Pre-exponential A"><span class="unit" id="rAUnit">mol/(L·min) · 1/min · L/(mol·min)</span></span></label><label class="ctl"><span data-ar="طاقة التنشيط Ea" data-en="Activation energy Ea">طاقة التنشيط Ea</span><span class="row"><input id="rEa" type="number" step="any" value="75" aria-label="Activation energy Ea"><span class="unit">kJ/mol</span></span></label><label class="ctl"><span data-ar="الحرارة T" data-en="Temperature T">الحرارة T</span><span class="row"><input id="rT" type="number" step="any" value="350" aria-label="Temperature T"><span class="unit">K</span></span></label><label class="ctl"><span data-ar="حرارة التفاعل ΔH (سالب=طارد)" data-en="Heat of reaction ΔH (neg=exothermic)">حرارة التفاعل ΔH (سالب=طارد)</span><span class="row"><input id="rDH" type="number" step="any" value="-60" aria-label="Heat of reaction ΔH (neg=exothermic)"><span class="unit">kJ/mol</span></span></label><label class="ctl"><span data-ar="السعة الحرارية الحجمية ρCp" data-en="Volumetric heat capacity ρCp">السعة الحرارية الحجمية ρCp</span><span class="row"><input id="rRhoCp" type="number" step="any" value="4.18" aria-label="Volumetric heat capacity ρCp"><span class="unit">kJ/(L·K)</span></span></label>
+<label class="ctl"><span data-ar="رتبة التفاعل n" data-en="Reaction order n">رتبة التفاعل n</span><select id="rOrder" aria-label="Reaction order"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+</div>
+<div class="results" id="reactorRes"></div>
+<div class="warnbox" role="status" aria-live="polite" id="reactorWarn"></div>
+<canvas class="plot" id="reactorPlot" data-ar-label="رسم التحويل مقابل الحرارة" data-en-label="Conversion versus temperature chart" width="960" height="420" role="img" aria-label="Conversion versus temperature chart"></canvas>
+<p class="figcap" data-ar="التحويل مقابل الحرارة: PFR/دفعة (زمردي) وCSTR (سماوي) عند زمن إقامة ثابت — عند نفس الحجم يتفوق PFR دائماً للرتب الموجبة." data-en="Conversion vs temperature: PFR/batch (emerald) and CSTR (ice) at fixed residence time — at equal volume the PFR always wins for positive orders.">التحويل مقابل الحرارة: PFR/دفعة وCSTR عند زمن إقامة ثابت.</p>
+</div>
+</section>
+
+<section id="flash">
+<h2 data-ar="٢ · توازن بخار–سائل ووميض بنزين/تولوين" data-en="2 · Vapour–liquid equilibrium &amp; benzene/toluene flash">٢ · توازن بخار–سائل ووميض بنزين/تولوين</h2>
+<p class="lead" data-ar="قانون راؤول المثالي مع ضغوط بخار أنطوان (mmHg و°C) للبنزين والتولوين، ومعادلة راخفورد–رايس لكسر البخار، وضغطا الفقاعة والندى عند التركيب الكلي. خليط مثالي موسوم: لا معاملات نشاط." data-en="Ideal Raoult's law with Antoine vapour pressures (mmHg, °C) for benzene and toluene, the Rachford–Rice equation for vapour fraction, and bubble/dew pressures at the overall composition. Labelled ideal mixture: no activity coefficients.">قانون راؤول المثالي مع أنطوان، وراخفورد–رايس لكسر البخار. خليط مثالي موسوم.</p>
+<div class="card">
+<div class="controls">
+<label class="ctl"><span data-ar="حرارة الوميض" data-en="Flash temperature">حرارة الوميض</span><span class="row"><input id="fT" type="number" step="any" value="95" aria-label="Flash temperature"><span class="unit">°C</span></span></label><label class="ctl"><span data-ar="ضغط الوميض" data-en="Flash pressure">ضغط الوميض</span><span class="row"><input id="fP" type="number" step="any" value="760" aria-label="Flash pressure"><span class="unit">mmHg</span></span></label><label class="ctl"><span data-ar="الكسر الكلي للبنزين z" data-en="Overall benzene fraction z">الكسر الكلي للبنزين z</span><span class="row"><input id="fZ" type="number" step="any" value="0.5" aria-label="Overall benzene fraction z"><span class="unit">mol/mol</span></span></label><label class="ctl"><span data-ar="التغذية الكلية" data-en="Total feed">التغذية الكلية</span><span class="row"><input id="fF" type="number" step="any" value="100" aria-label="Total feed"><span class="unit">mol</span></span></label>
+</div>
+<div class="results" id="flashRes"></div>
+<div class="warnbox" role="status" aria-live="polite" id="flashWarn"></div>
+<canvas class="plot" id="flashPlot" data-ar-label="رسم توازن y-x" data-en-label="Equilibrium y-x chart" width="960" height="420" role="img" aria-label="Equilibrium y-x chart"></canvas>
+<p class="figcap" data-ar="منحنى التوازن y–x بتطاير نسبي ثابت عند حرارة الوميض (تقريب موسوم للمنحنى) ونقطة التشغيل الدقيقة من راؤول: السائل x والبخار y والكلي z." data-en="y–x equilibrium curve at constant relative volatility at the flash temperature (labelled curve approximation) with the exact Raoult operating point: liquid x, vapour y, overall z.">منحنى y–x ونقطة التشغيل: x وy وz.</p>
+</div>
+</section>
+
+<section id="distill">
+<h2 data-ar="٣ · التقطير الثنائي: McCabe–Thiele" data-en="3 · Binary distillation: McCabe–Thiele">٣ · التقطير الثنائي: McCabe–Thiele</h2>
+<p class="lead" data-ar="تطاير نسبي ثابت وتدفق مولي ثابت (CMO) موسومان: موازنة كلية على أساس تغذية 100 mol، حد Fenske الأدنى للمراحل، ارتجاع أدنى من تقاطع خط q مع التوازن، ودرج مراحل فعلي خطوة بخطوة شاملاً الغلاية (مكثف كلي لا يُعدّ مرحلة)." data-en="Constant relative volatility and constant molar overflow (CMO), both labelled: overall balance on a 100 mol feed basis, Fenske minimum stages, minimum reflux from the q-line/equilibrium intersection, and actual stage stepping including the reboiler (total condenser is not a stage).">تطاير نسبي ثابت وCMO موسومان: Fenske وRmin ودرج مراحل فعلي شاملاً الغلاية.</p>
+<div class="card">
+<div class="controls">
+<label class="ctl"><span data-ar="التطاير النسبي α" data-en="Relative volatility α">التطاير النسبي α</span><span class="row"><input id="dAlpha" type="number" step="any" value="2.5" aria-label="Relative volatility α"><span class="unit">—</span></span></label><label class="ctl"><span data-ar="تركيب التغذية zF" data-en="Feed composition zF">تركيب التغذية zF</span><span class="row"><input id="dZF" type="number" step="any" value="0.5" aria-label="Feed composition zF"><span class="unit">mol/mol</span></span></label><label class="ctl"><span data-ar="تركيب القمة xD" data-en="Distillate xD">تركيب القمة xD</span><span class="row"><input id="dXD" type="number" step="any" value="0.95" aria-label="Distillate xD"><span class="unit">mol/mol</span></span></label><label class="ctl"><span data-ar="تركيب القاع xB" data-en="Bottoms xB">تركيب القاع xB</span><span class="row"><input id="dXB" type="number" step="any" value="0.05" aria-label="Bottoms xB"><span class="unit">mol/mol</span></span></label><label class="ctl"><span data-ar="حالة التغذية q (1=سائل مشبع)" data-en="Feed condition q (1=sat. liquid)">حالة التغذية q (1=سائل مشبع)</span><span class="row"><input id="dQ" type="number" step="any" value="1" aria-label="Feed condition q (1=sat. liquid)"><span class="unit">—</span></span></label><label class="ctl"><span data-ar="نسبة الارتجاع R" data-en="Reflux ratio R">نسبة الارتجاع R</span><span class="row"><input id="dR" type="number" step="any" value="2" aria-label="Reflux ratio R"><span class="unit">—</span></span></label>
+</div>
+<div class="results" id="distillRes"></div>
+<div class="warnbox" role="status" aria-live="polite" id="distillWarn"></div>
+<canvas class="plot" id="distillPlot" data-ar-label="مخطط McCabe-Thiele" data-en-label="McCabe-Thiele diagram" width="960" height="460" role="img" aria-label="McCabe-Thiele diagram"></canvas>
+<p class="figcap" data-ar="مخطط McCabe–Thiele: التوازن والقطر وخطا التشغيل وخط q ودرجات المراحل المرسومة من الدرج الفعلي." data-en="McCabe–Thiele diagram: equilibrium, diagonal, operating lines, q-line and the actual stepped stages.">مخطط McCabe–Thiele بدرجات المراحل الفعلية.</p>
+</div>
+</section>
+
+<section id="recycle">
+<h2 data-ar="٤ · موازنة مادة مع إعادة تدوير وتطهير وسرير محشو" data-en="4 · Material balance with recycle &amp; purge, and packed bed">٤ · موازنة مادة مع إعادة تدوير وتطهير وسرير محشو</h2>
+<p class="lead" data-ar="مفاعل–فاصل بحالة مستقرة تحليلية: مادة غير متفاعلة تُسترد وتُعاد مع تطهير يمنع التراكم، فيُحسب التحويل الكلي وتضخيم التدفق الداخل للمفاعل وفحص إغلاق الموازنة. ثم هبوط ضغط سرير محشو بمعادلة إرغون ورقم رينولدز للجسيم." data-en="Analytical steady-state reactor–separator: unreacted material is recovered and recycled with a purge preventing accumulation, giving overall conversion, reactor-feed amplification and a balance-closure check. Then packed-bed pressure drop from the Ergun equation with particle Reynolds number.">مفاعل–فاصل بحالة مستقرة تحليلية، وهبوط ضغط إرغون للسرير المحشو.</p>
+<div class="card">
+<div class="controls">
+<label class="ctl"><span data-ar="التغذية الطازجة F" data-en="Fresh feed F">التغذية الطازجة F</span><span class="row"><input id="cF" type="number" step="any" value="100" aria-label="Fresh feed F"><span class="unit">mol/min</span></span></label><label class="ctl"><span data-ar="تحويل المرور الواحد Xp" data-en="Per-pass conversion Xp">تحويل المرور الواحد Xp</span><span class="row"><input id="cXp" type="number" step="any" value="0.5" aria-label="Per-pass conversion Xp"><span class="unit">—</span></span></label><label class="ctl"><span data-ar="استرداد الفاصل s" data-en="Separator recovery s">استرداد الفاصل s</span><span class="row"><input id="cS" type="number" step="any" value="0.95" aria-label="Separator recovery s"><span class="unit">—</span></span></label><label class="ctl"><span data-ar="كسر التطهير f" data-en="Purge fraction f">كسر التطهير f</span><span class="row"><input id="cPurge" type="number" step="any" value="0.05" aria-label="Purge fraction f"><span class="unit">—</span></span></label><label class="ctl"><span data-ar="قطر الجسيم dp" data-en="Particle diameter dp">قطر الجسيم dp</span><span class="row"><input id="eDp" type="number" step="any" value="0.005" aria-label="Particle diameter dp"><span class="unit">m</span></span></label><label class="ctl"><span data-ar="مسامية السرير ε" data-en="Bed voidage ε">مسامية السرير ε</span><span class="row"><input id="eEps" type="number" step="any" value="0.4" aria-label="Bed voidage ε"><span class="unit">—</span></span></label><label class="ctl"><span data-ar="السرعة السطحية u" data-en="Superficial velocity u">السرعة السطحية u</span><span class="row"><input id="eU" type="number" step="any" value="0.5" aria-label="Superficial velocity u"><span class="unit">m/s</span></span></label><label class="ctl"><span data-ar="لزوجة المائع μ" data-en="Fluid viscosity μ">لزوجة المائع μ</span><span class="row"><input id="eMu" type="number" step="any" value="0.000018" aria-label="Fluid viscosity μ"><span class="unit">Pa·s</span></span></label><label class="ctl"><span data-ar="كثافة المائع ρ" data-en="Fluid density ρ">كثافة المائع ρ</span><span class="row"><input id="eRho" type="number" step="any" value="1.2" aria-label="Fluid density ρ"><span class="unit">kg/m³</span></span></label><label class="ctl"><span data-ar="طول السرير L" data-en="Bed length L">طول السرير L</span><span class="row"><input id="eL" type="number" step="any" value="2" aria-label="Bed length L"><span class="unit">m</span></span></label>
+</div>
+<div class="results" id="recycleRes"></div>
+<div class="warnbox" role="status" aria-live="polite" id="recycleWarn"></div>
+<canvas class="plot" id="recyclePlot" data-ar-label="رسم التحويل الكلي مقابل التطهير" data-en-label="Overall conversion versus purge chart" width="960" height="420" role="img" aria-label="Overall conversion versus purge chart"></canvas>
+<p class="figcap" data-ar="التحويل الكلي مقابل كسر التطهير (زمردي) وتضخيم تدفق المفاعل مقيساً على قيمته القصوى عند f=0 (بنفسجي، بلا محور أيمن — القيمة الفعلية في الجدول) — تطهير أقل يعني تحويلاً أعلى وتدفقاً داخلياً أكبر." data-en="Overall conversion vs purge fraction (emerald) and reactor-feed amplification scaled to its maximum at f=0 (violet, no right axis — actual value in the table) — less purge means higher conversion and larger internal flow.">التحويل الكلي مقابل التطهير وتضخيم التدفق.</p>
+</div>
+</section>
+
+<section id="data">
+<h2 data-ar="٥ · استيراد CSV: انحدار أرينيوس من قياساتك" data-en="5 · CSV import: Arrhenius regression from your measurements">٥ · استيراد CSV: انحدار أرينيوس من قياساتك</h2>
+<p class="lead" data-ar="الصق أو ارفع CSV بعمودي temp_k,k_value (حرارة بالكلفن وثابت معدل موجب بنفس وحدات قسم المفاعل). انحدار خطي حقيقي لـ ln k مقابل 1/T يعطي Ea وA وR² وبقايا، وتنبؤاً عند حرارة المفاعل الحالية. العيّنة الاصطناعية موسومة ولا تُقدَّم كقياس." data-en="Paste or upload a CSV with columns temp_k,k_value (temperature in kelvin, positive rate constant in the reactor section's units). A real linear regression of ln k vs 1/T gives Ea, A, R² and residuals, plus a prediction at the current reactor temperature. The synthetic sample is labelled and never presented as a measurement.">CSV بعمودي temp_k,k_value — انحدار ln k مقابل 1/T يعطي Ea وA وR².</p>
+<div class="card">
+<label class="ctl"><span data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</span><textarea id="csvText" aria-label="CSV data" placeholder="temp_k,k_value&#10;320,0.0012&#10;340,0.0061"></textarea></label>
+<div class="btnrow">
+<button type="button" class="act primary" id="csvAnalyze" data-ar="تحليل CSV" data-en="Analyze CSV">تحليل CSV</button>
+<span class="filewrap"><input type="file" id="csvFile" accept=".csv,text/csv,text/plain" aria-label="Upload CSV file"><label class="act" for="csvFile" data-ar="رفع ملف CSV" data-en="Upload CSV file">رفع ملف CSV</label></span>
+<button type="button" class="act" id="csvSample" data-ar="عيّنة اصطناعية موسومة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة</button>
+<button type="button" class="act" id="csvClear" data-ar="مسح البيانات المستوردة" data-en="Clear imported data">مسح البيانات المستوردة</button>
+</div>
+<div class="results" id="csvRes"></div>
+<div class="warnbox" role="status" aria-live="polite" id="csvWarn"></div>
+</div>
+</section>
+
+<section id="theory">
+<h2 data-ar="النظرية وحدود النموذج والمراجع" data-en="Theory, model limits &amp; references">النظرية وحدود النموذج والمراجع</h2>
+<div class="card">
+<div class="eq">Kinetics:  k = A·exp(−Ea/(R·T)) ,  −rA = k·CAⁿ ,  τ = V/q ,  Da = k·CA0^(n−1)·τ
+  PFR/batch: n=0: X=min(1,kτ/CA0) · n=1: X=1−exp(−kτ) · n=2: X=Da/(1+Da)
+  CSTR:      n=0: X=min(1,kτ/CA0) · n=1: X=Da/(1+Da) · n=2: X=[2Da+1−√(4Da+1)]/(2Da)
+  ΔT_ad ≈ (−ΔH)·CA0·X / (ρCp)   (labelled approximation, constant ρCp)
+Flash:     log10(Psat)=A−B/(T+C)  (Antoine, mmHg, °C) ,  Ki=Psat,i/P  (Raoult, ideal)
+  Rachford–Rice: Σ zi(Ki−1)/(1+V(Ki−1)) = 0 ,  xi=zi/(1+V(Ki−1)) ,  yi=Ki·xi
+  Pbub=Σ zi·Psat,i ,  Pdew=1/Σ(zi/Psat,i) ,  α=Psat,benzene/Psat,toluene
+Distill.:  y=αx/(1+(α−1)x) ,  Fenske Nmin=ln[(xD/(1−xD))·((1−xB)/xB)]/ln α
+  Rectifying: y=[R/(R+1)]x + xD/(R+1) · Stripping: L̄=RD+qF , V̄=L̄−B , y=(L̄/V̄)x − BxB/V̄
+  q-line: y=[q/(q−1)]x − zF/(q−1)  (q=1 → vertical x=zF) · CMO assumed (labelled)
+Recycle:   M=F/[1−s(1−f)(1−Xp)] ,  product=Xp·M ,  overall X = product/F
+Ergun:     ΔP/L = 150μ(1−ε)²u/(ε³dp²) + 1.75(1−ε)ρu²/(ε³dp) ,  Rep=ρudp/(μ(1−ε))
+Arrhenius fit: ln k = ln A − (Ea/R)(1/T)  (least squares, R² reported)</div>
+<h3 data-ar="حدود النموذج بصراحة" data-en="Model limits, honestly">حدود النموذج بصراحة</h3>
+<ul>
+<li data-ar="المفاعلات مثالية وكثافة ثابتة وحرارة ثابتة داخل الحساب: لا تدرجات حرارة/تركيز ولا انتشار ولا تسمم محفز ولا تفاعلات جانبية. ارتفاع الحرارة الأدياباتي تقريب بثبات ρCp للتنبيه فقط، ليس تصميم سلامة." data-en="Reactors are ideal, constant-density and isothermal in the calculation: no temperature/concentration gradients, diffusion, catalyst deactivation or side reactions. The adiabatic rise is a constant-ρCp warning approximation, not a safety design.">المفاعلات مثالية ثابتة الكثافة والحرارة. الارتفاع الأدياباتي تقريب تنبيهي لا تصميم سلامة.</li>
+<li data-ar="الوميض خليط مثالي براؤول: البنزين/التولوين قريب من المثالية لكن لا معاملات نشاط ولا أزيوتروب ولا اعتماد أنطوان خارج مجاله الحراري المعتاد — تحقق من المجال قبل أي استخدام هندسي." data-en="The flash is an ideal Raoult mixture: benzene/toluene is near-ideal, but there are no activity coefficients or azeotropes, and Antoine constants must not be extrapolated far outside their usual temperature range — verify before any engineering use.">الوميض مثالي براؤول بلا معاملات نشاط، وثوابت أنطوان لا تُمدّ بعيداً خارج مجالها.</li>
+<li data-ar="التقطير بتطاير ثابت وCMO وكفاءة مرحلة 100%: لا هيدروليك صواني ولا فيضان ولا كفاءة مورفري ولا فقد حرارة. عدد المراحل تعليمي للمقارنة، ليس تصميم عمود." data-en="Distillation assumes constant volatility, CMO and 100% stage efficiency: no tray hydraulics, flooding, Murphree efficiency or heat loss. Stage count is educational for comparison, not a column design.">التقطير بتطاير ثابت وCMO وكفاءة 100% — عدد المراحل تعليمي لا تصميم عمود.</li>
+<li data-ar="إعادة التدوير بفاصل مثالي الكسر s ولا تراكم شوائب في النموذج إلا عبر التطهير؛ إرغون لجسيمات كروية مكافئة وسرير منتظم، لا تأثير جدار ولا توزيع حجم." data-en="Recycle uses an ideal fractional separator; impurity accumulation appears only through purge. Ergun assumes equivalent spherical particles in a uniform bed, with no wall effects or size distribution.">الفاصل مثالي الكسر، وإرغون لجسيمات كروية مكافئة بلا تأثير جدار.</li>
+<li data-ar="لا نتيجة هنا قياس حقيقي — القياس الوحيد هو CSV الذي تستورده أنت، والعيّنة الاصطناعية موسومة في الواجهة والتصدير." data-en="No result here is a real measurement — the only measurement is a CSV you import, and the synthetic sample is labelled in the UI and exports.">لا نتيجة قياس حقيقي — القياس الوحيد CSV الذي تستورده أنت.</li>
+</ul>
+<h3 data-ar="مراجع" data-en="References">مراجع</h3>
+<ul>
+<li>Fogler, H. S. <i>Elements of Chemical Reaction Engineering</i>. Pearson — PFR/CSTR/batch design equations, Damköhler number.</li>
+<li>Levenspiel, O. <i>Chemical Reaction Engineering</i>. Wiley — ideal reactor comparison.</li>
+<li>Smith, Van Ness, Abbott &amp; Swihart. <i>Introduction to Chemical Engineering Thermodynamics</i>. McGraw-Hill — Raoult's law, flash, Antoine constants.</li>
+<li>Seader, Henley &amp; Roper. <i>Separation Process Principles</i>. Wiley — McCabe–Thiele, Fenske, minimum reflux.</li>
+<li>McCabe, Smith &amp; Harriott. <i>Unit Operations of Chemical Engineering</i>. McGraw-Hill — q-line, CMO.</li>
+<li>Ergun, S. (1952). Fluid flow through packed columns. <i>Chemical Engineering Progress</i> 48(2).</li>
+<li>Arrhenius, S. (1889). Über die Reaktionsgeschwindigkeit bei der Inversion von Rohrzucker. <i>Zeitschrift für physikalische Chemie</i> 4.</li>
+</ul>
+</div>
+</section>
+
+<section id="log">
+<h2 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h2>
+<div class="card"><ul id="eventLog"></ul></div>
+</section>
+
+<footer>
+<div class="card">
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 18</p>
+<p>
+<a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732">+17633422732</a> ·
+<a href="tel:+447576061496">+447576061496</a>
+</p>
+<p>
+<a href="https://murtaza-omr.github.io/lab-chemical-process/" data-ar="المعاينة" data-en="Preview">المعاينة</a> ·
+<a href="https://github.com/Murtaza-omr/lab-chemical-process" data-ar="المستودع" data-en="Repository">المستودع</a> ·
+<a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> ·
+<a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a>
+</p>
+</div>
+</footer>
+</div>
+
+<button type="button" id="sabBtn" aria-label="صابونة AI" data-ar-label="صابونة AI" data-en-label="Sabouna AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI" data-ar-label="صابونة AI" data-en-label="Sabouna AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button type="button" id="sabClose" aria-label="إغلاق" data-ar-label="إغلاق" data-en-label="Close">×</button></div>
+<div id="sabMsgs" role="log" aria-live="polite"></div>
+<div id="sabQuick"></div>
+<form id="sabForm"><label class="sr" for="sabInput" data-ar="اسأل صابونة" data-en="Ask Sabouna">اسأل صابونة</label><input id="sabInput" autocomplete="off"><button type="submit" class="act" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+try{const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+ lang=q==="en"?"en":q==="ar"?"ar":(localStorage.getItem("lab18-lang")==="en"?"en":"ar");}catch(e){}
+const isAr=()=>lang==="ar";
+const L=(ar,en)=>isAr()?ar:en;
+const RGAS=8.314462618;
+const fmtCache={};
+function fmt(x,d){if(x===null||x===undefined||!Number.isFinite(x))return "—";
+ const dd=d===undefined?2:d;
+ if(Math.abs(x)!==0&&(Math.abs(x)>=1e7||Math.abs(x)<1e-4))return Number(x).toExponential(3);
+ if(!fmtCache[dd])fmtCache[dd]=new Intl.NumberFormat("en-US",{minimumFractionDigits:dd,maximumFractionDigits:dd});
+ return fmtCache[dd].format(Number(x));}
+function esc(s){return String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x));}
+function num(id,def){const v=parseFloat($(id).value);return Number.isFinite(v)?v:def;}
+let state=null, csvState=null;
+const events=[];
+function logEvent(ar,en){events.unshift({t:new Date(),ar,en});if(events.length>30)events.pop();renderLog();}
+function renderLog(){$("eventLog").innerHTML=events.map(e=>"<li><b>"+e.t.toLocaleTimeString(isAr()?"ar-IQ":"en-GB")+"</b> "+esc(isAr()?e.ar:e.en)+"</li>").join("");}
+function tableHtml(rows){return '<div class="tablewrap"><table><tbody>'+rows.map(r=>"<tr><th scope=\"row\">"+esc(r[0])+'</th><td class="v">'+esc(r[1])+"</td></tr>").join("")+"</tbody></table></div>";}
+function warnHtml(list){return list.map(w=>'<div class="warn'+(w[1]?" "+w[1]:"")+'">'+esc(w[0])+"</div>").join("");}
+function kpiHtml(items){return items.map(i=>'<div class="kpi'+(i[2]?" "+i[2]:"")+'"><div class="kl">'+esc(i[0])+'</div><div class="kv">'+esc(i[1])+'</div><div class="ku">'+esc(i[3]||"")+"</div></div>").join("");}
+
+function readInputs(){return {
+ rCA0:clamp(num("rCA0",2),1e-9,1e4),rQ:clamp(num("rQ",10),1e-9,1e7),rV:clamp(num("rV",500),0,1e9),
+ rA:clamp(num("rA",3e9),0,1e300),rEa:clamp(num("rEa",75),-500,2000),rT:clamp(num("rT",350),1,5000),
+ rOrder:parseInt($("rOrder").value,10),rDH:clamp(num("rDH",-60),-1e5,1e5),rRhoCp:clamp(num("rRhoCp",4.18),1e-6,1e4),
+ fT:clamp(num("fT",95),-100,400),fP:clamp(num("fP",760),1e-6,1e6),fZ:clamp(num("fZ",.5),0,1),fF:clamp(num("fF",100),0,1e12),
+ dAlpha:clamp(num("dAlpha",2.5),1e-6,1e4),dZF:clamp(num("dZF",.5),0,1),dXD:clamp(num("dXD",.95),0,1),dXB:clamp(num("dXB",.05),0,1),
+ dQ:clamp(num("dQ",1),-10,10),dR:clamp(num("dR",2),0,1e6),
+ cF:clamp(num("cF",100),0,1e12),cXp:clamp(num("cXp",.5),0,1),cS:clamp(num("cS",.95),0,1),cPurge:clamp(num("cPurge",.05),0,1),
+ eDp:clamp(num("eDp",.005),1e-9,10),eEps:clamp(num("eEps",.4),1e-6,.999999),eU:clamp(num("eU",.5),0,1e4),
+ eMu:clamp(num("eMu",1.8e-5),0,1e4),eRho:clamp(num("eRho",1.2),0,1e6),eL:clamp(num("eL",2),0,1e6)};}
+
+function convPFR(k,tau,CA0,n){if(!(k>0)||!(tau>0))return 0;
+ if(n===0)return clamp(k*tau/CA0,0,1);
+ if(n===1)return -Math.expm1(-k*tau);
+ const Da=k*CA0*tau;return Da===Infinity?1:Da/(1+Da);}
+function convCSTR(k,tau,CA0,n){if(!(k>0)||!(tau>0))return 0;
+ if(n===0)return clamp(k*tau/CA0,0,1);
+ const Da=(n===1)?k*tau:k*CA0*tau;
+ if(Da===Infinity)return 1;
+ if(n===1)return Da/(1+Da);
+ if(Da<=0)return 0;return clamp(2*Da/(2*Da+1+Math.sqrt(4*Da+1)),0,1);}
+function reactorSolve(o){
+ const k=o.rA*Math.exp(-o.rEa*1000/(RGAS*o.rT));
+ const kHot=o.rA*Math.exp(-o.rEa*1000/(RGAS*(o.rT+10)));
+ const ratio10=o.rA>0?Math.exp(o.rEa*1000/RGAS*(1/o.rT-1/(o.rT+10))):null;
+ const tau=o.rV/o.rQ;
+ const Da=tau===0?0:k*Math.pow(o.rCA0,o.rOrder-1)*tau;
+ const xP=convPFR(k,tau,o.rCA0,o.rOrder),xC=convCSTR(k,tau,o.rCA0,o.rOrder);
+ const caOutP=o.rCA0*(1-xP),caOutC=o.rCA0*(1-xC);
+ const prodP=o.rQ*o.rCA0*xP,prodC=o.rQ*o.rCA0*xC;
+ const rateIn=k*Math.pow(o.rCA0,o.rOrder);
+ const dTad=(-o.rDH)*o.rCA0*xP/o.rRhoCp;
+ const halfLife=(o.rOrder===1&&k>0&&Number.isFinite(k))?Math.LN2/k:null;
+ return {k,kHot,ratio10,tau,Da,xP,xC,caOutP,caOutC,prodP,prodC,rateIn,dTad,halfLife};}
+
+const ANT={benzene:{A:6.90565,B:1211.033,C:220.79},toluene:{A:6.95464,B:1344.8,C:219.482}};
+function psat(c,T){return Math.pow(10,c.A-c.B/(T+c.C));}
+function flashSolve(o){
+ const pa=psat(ANT.benzene,o.fT),pb=psat(ANT.toluene,o.fT);
+ const Ka=pa/o.fP,Kb=pb/o.fP,z=o.fZ;
+ const pbub=z*pa+(1-z)*pb, pdew=1/(z/pa+(1-z)/pb);
+ const alpha=pa/pb;
+ const rr=V=>z*(Ka-1)/(1+V*(Ka-1))+(1-z)*(Kb-1)/(1+V*(Kb-1));
+ let V,phase;
+ if(rr(0)<=0){V=0;phase="liquid";}
+ else if(rr(1)>=0){V=1;phase="vapour";}
+ else{let lo=0,hi=1;for(let i=0;i<200;i++){const mid=(lo+hi)/2;if(rr(mid)>0)lo=mid;else hi=mid;}V=(lo+hi)/2;phase="two";}
+ const xa=z/(1+V*(Ka-1)),xb=(1-z)/(1+V*(Kb-1));
+ const ya=Ka*xa,yb=Kb*xb;
+ const xSum=xa+xb,ySum=ya+yb;
+ const xaN=xSum>0?xa/xSum:xa,xbN=xSum>0?xb/xSum:xb,yaN=ySum>0?ya/ySum:ya,ybN=ySum>0?yb/ySum:yb;
+ return {pa,pb,Ka,Kb,pbub,pdew,alpha,V,phase,xa,xb,ya,yb,xaN,xbN,yaN,ybN,
+  vapMol:V*o.fF,liqMol:(1-V)*o.fF,resid:phase==="two"?rr(V):null};}
+
+function distillSolve(o){
+ const a=o.dAlpha,zF=o.dZF,xD=o.dXD,xB=o.dXB,q=o.dQ,R=o.dR,F=100;
+ const valid=a>1&&xB>0&&xD<1&&xB<zF&&zF<xD;
+ if(!valid)return {valid:false};
+ const D=F*(zF-xB)/(xD-xB),B=F-D;
+ const eq=x=>a*x/(1+(a-1)*x), eqInv=y=>y/(a-(a-1)*y);
+ const nMin=Math.log((xD/(1-xD))*((1-xB)/xB))/Math.log(a);
+ // q-line / equilibrium intersection by bisection on g(x)=eq(x)-qline(x)
+ let xInt,yInt;
+ if(Math.abs(q-1)<1e-12){xInt=zF;yInt=eq(zF);}
+ else{const m=q/(q-1),b=-zF/(q-1);
+  // a*x/(1+(a-1)x) = m*x+b  ->  m(a-1)x^2 + (m+b(a-1)-a)x + b = 0
+  const Aq=m*(a-1),Bq=m+b*(a-1)-a,Cq=b;
+  let roots=[];
+  if(Math.abs(Aq)<1e-15){if(Math.abs(Bq)>1e-15)roots=[-Cq/Bq];}
+  else{const disc=Bq*Bq-4*Aq*Cq;
+   if(disc>=0){const sq=Math.sqrt(disc);roots=[(-Bq+sq)/(2*Aq),(-Bq-sq)/(2*Aq)];}}
+  const inRange=roots.filter(x=>x>=-1e-12&&x<=1+1e-12);
+  xInt=inRange.length?inRange.sort((u,v)=>Math.abs(u-zF)-Math.abs(v-zF))[0]:zF;
+  xInt=clamp(xInt,0,1);yInt=eq(xInt);}
+ const rMin=(yInt>xInt&&yInt<xD)?(xD-yInt)/(yInt-xInt):(yInt>=xD?0:Infinity);
+ const Lbar=R*D+q*F,Vbar=Lbar-B;
+ const rectY=x=>(R/(R+1))*x+xD/(R+1);
+ const stripY=x=>(Vbar!==0)?(Lbar/Vbar)*x-(B*xB)/Vbar:NaN;
+ const aR=R/(R+1),bR=xD/(R+1),aS=Vbar!==0?Lbar/Vbar:NaN,bS=Vbar!==0?-(B*xB)/Vbar:NaN;
+ const xOp=(Number.isFinite(aS)&&Math.abs(aS-aR)>1e-15)?clamp((bR-bS)/(aS-aR),0,1):xInt;
+ let stages=null,feedStage=null,steps=[],capped=false;
+ if((R>rMin||(rMin===0&&R>=0))&&Vbar>0&&Lbar>=0&&Number.isFinite(stripY(0))){
+  let y=xD,x=eqInv(y),n=1,switched=false;steps.push([xD,xD],[x,xD]);
+  while(x>xB&&n<5000){
+   if(!switched&&x<=xOp){switched=true;feedStage=n;}
+   y=switched?stripY(x):rectY(x);
+   if(!Number.isFinite(y))break;
+   const xNew=eqInv(clamp(y,0,1));
+   steps.push([x,y],[xNew,y]);
+   if(xNew>=x-1e-12)break; // pinch
+   x=xNew;n++;
+  }
+  if(x<=xB){stages=n;if(feedStage===null)feedStage=n;}
+  else if(n>=5000)capped=true;
+  if(stages===null)feedStage=null;
+ }
+ return {valid:true,D,B,nMin,xInt,yInt,xOp,rMin,stages,feedStage,steps,capped,Lbar,Vbar,
+  boilUp:Vbar,condDutyProp:(R+1)*D};}
+
+function recycleSolve(o){
+ const denom=1-o.cS*(1-o.cPurge)*(1-o.cXp);
+ const singular=denom<=1e-12;
+ const M=singular?Infinity:o.cF/denom;
+ const product=singular?0:o.cXp*M,unreacted=singular?Infinity:(1-o.cXp)*M;
+ const recycle=singular?Infinity:o.cS*(1-o.cPurge)*unreacted;
+ const purge=singular?0:o.cS*o.cPurge*unreacted;
+ const sepLoss=singular?0:(1-o.cS)*unreacted;
+ const overall=o.cF>0?product/o.cF:(singular?0:null);
+ const closure=(product+purge+sepLoss)-o.cF;
+ const dpVis=150*o.eMu*Math.pow(1-o.eEps,2)*o.eU/(Math.pow(o.eEps,3)*o.eDp*o.eDp);
+ const dpIn=1.75*(1-o.eEps)*o.eRho*o.eU*o.eU/(Math.pow(o.eEps,3)*o.eDp);
+ const dpL=dpVis+dpIn,dp=dpL*o.eL;
+ const rep=(o.eU===0||o.eRho===0)?0:(o.eMu>0?o.eRho*o.eU*o.eDp/(o.eMu*(1-o.eEps)):Infinity);
+ return {denom,M,product,unreacted,recycle,purge,sepLoss,overall,closure,
+  amplification:o.cF>0?M/o.cF:null,dpVis,dpIn,dpL,dp,rep};}
+
+function parseCsvRows(text){
+ const lines=String(text||"").replace(/^\uFEFF/,"").split(/\r\n|\r|\n/).map(s=>s.trim()).filter(s=>s.length);
+ if(!lines.length)return {rows:[],skipped:0,header:false};
+ const splitLine=s=>{if(s.includes(";"))return s.split(";").map(x=>x.trim().replace(/^"|"$/g,"").replace(",","."));
+  if(s.includes("\t"))return s.split("\t").map(x=>x.trim().replace(/^"|"$/g,"").replace(",","."));
+  return s.split(",").map(x=>x.trim().replace(/^"|"$/g,""));};
+ let start=0,header=false,swap=false;
+ const first=splitLine(lines[0]);
+ const numeric=c=>c!==""&&Number.isFinite(Number(c));
+ if(!(numeric(first[0])&&numeric(first[1]))){header=true;start=1;
+  const joined=first.join(" ").toLowerCase();
+  const kIdx=joined.search(/k_value|kvalue|\bk\b/),tIdx=joined.search(/temp|temperature|\bt\b/);
+  if(kIdx>=0&&tIdx>=0&&kIdx<tIdx)swap=true;}
+ const rows=[];let skipped=0;
+ for(let i=start;i<lines.length;i++){const c=splitLine(lines[i]);
+  if(c.length<2){skipped++;continue;}
+  const t=Number(swap?c[1]:c[0]),k=Number(swap?c[0]:c[1]);
+  if(!Number.isFinite(t)||!Number.isFinite(k)||t<=0||t>10000||k<=0){skipped++;continue;}
+  rows.push({t,k});}
+ return {rows,skipped,header,swap};}
+function analyzeCsv(text,label,o){
+ const p=parseCsvRows(text);
+ if(p.rows.length<3)return {ok:false,label,rows:p.rows,skipped:p.skipped,
+  msg:{ar:"يلزم 3 صفوف صالحة على الأقل (0<temp_k≤10000 وk_value>0). الصفوف الصالحة: "+p.rows.length,
+       en:"At least 3 valid rows are required (0<temp_k≤10000 and k_value>0). Valid rows: "+p.rows.length}};
+ const xs=p.rows.map(r=>1/r.t),ys=p.rows.map(r=>Math.log(r.k));
+ const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+ let sxx=0,sxy=0,syy=0;
+ for(let i=0;i<n;i++){sxx+=(xs[i]-mx)**2;sxy+=(xs[i]-mx)*(ys[i]-my);syy+=(ys[i]-my)**2;}
+ if(sxx<=0)return {ok:false,label,rows:p.rows,skipped:p.skipped,msg:{ar:"كل الحرارات متساوية — لا انحدار ممكن.",en:"All temperatures are equal — no regression is possible."}};
+ const slope=sxy/sxx,intercept=my-slope*mx;
+ const r2=syy>0?clamp((sxy*sxy)/(sxx*syy),0,1):null;
+ let sse=0;const resid=p.rows.map((r,i)=>{const pred=intercept+slope*xs[i];sse+=(ys[i]-pred)**2;return {t:r.t,k:r.k,predK:Math.exp(pred),residLn:ys[i]-pred};});
+ const rmseLn=Math.sqrt(sse/n);
+ const Ea=-slope*RGAS/1000,A=Math.exp(intercept);
+ const kPredReactor=Math.exp(intercept+slope/o.rT);
+ if(!Number.isFinite(slope)||!Number.isFinite(intercept))
+  return {ok:false,label,rows:p.rows,skipped:p.skipped,msg:{ar:"بيانات متطرفة عددياً — لا انحدار موثوق.",en:"Numerically extreme data — no reliable regression."}};
+ return {ok:true,label,rows:p.rows,skipped:p.skipped,n,slope,intercept,r2,rmseLn,Ea,A,kPredReactor,resid};}
+
+function drawPlot(canvas,series,opts){
+ const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);
+ let xmin=opts.xmin,xmax=opts.xmax,ymin=opts.ymin,ymax=opts.ymax;
+ if(xmin===undefined){xmin=Infinity;xmax=-Infinity;ymin=Infinity;ymax=-Infinity;
+  series.forEach(s=>s.pts.forEach(p=>{if(Number.isFinite(p[0])&&Number.isFinite(p[1])){xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);}}));
+  if(!Number.isFinite(xmin)){xmin=0;xmax=1;ymin=0;ymax=1;}
+  if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
+  const px=(xmax-xmin)*.05,py=(ymax-ymin)*.08;xmin-=px;xmax+=px;ymin-=py;ymax+=py;}
+ const Lft=92,Rgt=26,Top=18,Bot=56;
+ const X=v=>Lft+(v-xmin)/(xmax-xmin)*(W-Lft-Rgt);
+ const Y=v=>H-Bot-(v-ymin)/(ymax-ymin)*(H-Top-Bot);
+ ctx.strokeStyle="rgba(56,225,255,.35)";ctx.fillStyle="#9db8d8";ctx.font="26px system-ui";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;
+  ctx.beginPath();ctx.moveTo(X(xv),Top);ctx.lineTo(X(xv),H-Bot);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(Lft,Y(yv));ctx.lineTo(W-Rgt,Y(yv));ctx.stroke();
+  ctx.textAlign="center";ctx.fillText(fmt(xv,Math.abs(xv)<10?2:0),X(xv),H-Bot+26);
+  ctx.textAlign="right";ctx.fillText(fmt(yv,Math.abs(yv)<10?2:0),Lft-8,Y(yv)+6);}
+ ctx.textAlign="center";ctx.fillStyle="#eaf4ff";ctx.fillText(opts.xlabel||"",(Lft+W-Rgt)/2,H-8);
+ ctx.save();ctx.translate(22,(Top+H-Bot)/2);ctx.rotate(-Math.PI/2);ctx.fillText(opts.ylabel||"",0,0);ctx.restore();
+ series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=s.width||3;ctx.setLineDash(s.dash||[]);
+  ctx.beginPath();let started=false;
+  s.pts.forEach(p=>{if(!Number.isFinite(p[0])||!Number.isFinite(p[1])){started=false;return;}
+   const cx=X(clamp(p[0],xmin,xmax)),cy=Y(clamp(p[1],ymin,ymax));
+   if(!started){ctx.moveTo(cx,cy);started=true;}else ctx.lineTo(cx,cy);});
+  ctx.stroke();ctx.setLineDash([]);
+  if(s.points){ctx.fillStyle=s.color;s.pts.forEach(p=>{if(Number.isFinite(p[0])&&Number.isFinite(p[1])){ctx.beginPath();ctx.arc(X(clamp(p[0],xmin,xmax)),Y(clamp(p[1],ymin,ymax)),6,0,7);ctx.fill();}});}});}
+
+function render(){
+ const o=readInputs();
+ const r=reactorSolve(o),f=flashSolve(o),d=distillSolve(o),c=recycleSolve(o);
+ state={o,r,f,d,c};
+ const kUnit=o.rOrder===0?"mol/(L·min)":o.rOrder===1?"1/min":"L/(mol·min)";
+ const aUnitEl=$("rAUnit");if(aUnitEl)aUnitEl.textContent=kUnit;
+ $("kpis").innerHTML=kpiHtml([
+  [L("ثابت المعدل k(T)","Rate constant k(T)"),fmt(r.k,5),"",kUnit],
+  [L("زمن الإقامة τ","Residence time τ"),fmt(r.tau,1),"","min"],
+  [L("عدد دامكولر Da","Damköhler Da"),fmt(r.Da,3),"","—"],
+  [L("تحويل PFR/دفعة","PFR/batch conversion"),fmt(r.xP*100,1),r.xP>.95?"warn":"","%"],
+  [L("تحويل CSTR","CSTR conversion"),fmt(r.xC*100,1),r.xC>.95?"warn":"","%"],
+  [L("إنتاج PFR","PFR production"),fmt(r.prodP,2),"","mol/min"],
+  [L("التطاير النسبي α (وميض)","Relative volatility α (flash)"),fmt(f.alpha,3),"","—"],
+  [L("كسر البخار V","Vapour fraction V"),fmt(f.V,3),f.phase!=="two"?"warn":"","mol/mol"],
+  [L("بنزين في السائل x","Benzene in liquid x"),f.phase==="vapour"?"—":fmt(f.xa,3),"","mol/mol"],
+  [L("بنزين في البخار y","Benzene in vapour y"),f.phase==="liquid"?"—":fmt(f.ya,3),"","mol/mol"],
+  [L("مراحل التقطير","Distillation stages"),d.valid?(d.stages===null?(d.capped?">5000":"∞"):String(d.stages)):"—",(!d.valid||d.stages===null)?"bad":"",""],
+  [L("الارتجاع الأدنى Rmin","Minimum reflux Rmin"),d.valid?fmt(d.rMin,3):"—",(!d.valid||(o.dR<=d.rMin&&d.rMin>0))?"bad":"","—"],
+  [L("التحويل الكلي مع التدوير","Overall conversion w/ recycle"),c.overall===null?"—":fmt(c.overall*100,1),c.denom<0.05?"bad":"","%"],
+  [L("هبوط ضغط السرير ΔP","Packed-bed ΔP"),fmt(c.dp,0),"","Pa"]]);
+ // reactor
+ $("reactorRes").innerHTML=tableHtml([
+  [L("ثابت المعدل k عند T","Rate constant k at T"),fmt(r.k,6)+" "+kUnit],
+  [L("k عند T+10 K ونسبة الزيادة","k at T+10 K and increase ratio"),fmt(r.kHot,6)+"  (×"+fmt(r.ratio10,2)+")"],
+  [L("زمن الإقامة τ = V/q","Residence time τ = V/q"),fmt(r.tau,2)+" min"],
+  [L("عدد دامكولر Da","Damköhler number Da"),fmt(r.Da,4)],
+  [L("تحويل PFR / دفعة (زمن = τ)","PFR / batch conversion (t = τ)"),fmt(r.xP*100,2)+" %"],
+  [L("تحويل CSTR","CSTR conversion"),fmt(r.xC*100,2)+" %"],
+  [L("CA الخارج PFR / CSTR","Outlet CA, PFR / CSTR"),fmt(r.caOutP,4)+" / "+fmt(r.caOutC,4)+" mol/L"],
+  [L("معدل الإنتاج PFR / CSTR","Production rate PFR / CSTR"),fmt(r.prodP,3)+" / "+fmt(r.prodC,3)+" mol/min"],
+  [L("معدل التفاعل الابتدائي −rA0","Initial rate −rA0"),fmt(r.rateIn,5)+" mol/(L·min)"],
+  [L("نصف العمر (رتبة أولى فقط)","Half-life (first order only)"),r.halfLife===null?"—":fmt(r.halfLife,2)+" min"],
+  [L("ارتفاع حرارة أدياباتي تقريبي (PFR)","Approx. adiabatic rise (PFR)"),fmt(r.dTad,1)+" K"]]);
+ const rw=[];
+ if(o.rEa<0)rw.push([L("طاقة تنشيط سالبة: k ينقص مع الحرارة — غير معتاد، تحقق من الإشارة.","Negative activation energy: k falls with temperature — unusual, check the sign."),"warn"]);
+ if(r.xP>.999)rw.push([L("تحويل شبه كامل: المفاعل أكبر من اللازم لهذه الحركية أو الحرارة عالية جداً.","Near-complete conversion: the reactor is oversized for this kinetics, or temperature is very high."),"warn"]);
+ if(r.dTad>50)rw.push([L("ارتفاع أدياباتي كبير (>50 K): خطر حراري يستلزم تبريداً ودراسة سلامة حقيقية — هذا تنبيه تقريبي لا تصميم.","Large adiabatic rise (>50 K): thermal hazard needing cooling and a real safety study — this is an approximate warning, not a design."),"bad"]);
+ if(!Number.isFinite(r.k))rw.push([L("k فاض عددياً (A/Ea/T متطرفة): القيم خارج أي مجال فيزيائي.","k overflowed numerically (extreme A/Ea/T): values are outside any physical range."),"bad"]);
+ if(r.k===0)rw.push([L("k = 0 عملياً عند هذه الحرارة/الطاقة — لا تفاعل يُذكر.","k ≈ 0 at this temperature/energy — negligible reaction."),"warn"]);
+ if(!rw.length)rw.push([L("حركية ضمن مجال تعليمي معقول.","Kinetics in a reasonable educational range."),"ok"]);
+ $("reactorWarn").innerHTML=warnHtml(rw);
+ const tSpan=Math.max(40,o.rT*0.25),tLo=Math.max(1,o.rT-tSpan),tHi=o.rT+tSpan,pP=[],pC=[];
+ for(let i=0;i<=80;i++){const T=tLo+(tHi-tLo)*i/80;const kk=o.rA*Math.exp(-o.rEa*1000/(RGAS*T));
+  pP.push([T,convPFR(kk,r.tau,o.rCA0,o.rOrder)]);pC.push([T,convCSTR(kk,r.tau,o.rCA0,o.rOrder)]);}
+ drawPlot($("reactorPlot"),[{pts:pP,color:"#34ffb2"},{pts:pC,color:"#38e1ff"},
+  {pts:[[o.rT,r.xP],[o.rT,r.xC]],color:"#ff5ea8",points:true,width:1}],
+  {xlabel:"T (K)",ylabel:"X",xmin:tLo,xmax:tHi,ymin:0,ymax:1});
+ // flash
+ $("flashRes").innerHTML=tableHtml([
+  [L("ضغط بخار البنزين Psat","Benzene Psat"),fmt(f.pa,1)+" mmHg"],
+  [L("ضغط بخار التولوين Psat","Toluene Psat"),fmt(f.pb,1)+" mmHg"],
+  [L("K بنزين / تولوين","K benzene / toluene"),fmt(f.Ka,3)+" / "+fmt(f.Kb,3)],
+  [L("التطاير النسبي α","Relative volatility α"),fmt(f.alpha,3)],
+  [L("ضغط الفقاعة عند z","Bubble pressure at z"),fmt(f.pbub,1)+" mmHg"],
+  [L("ضغط الندى عند z","Dew pressure at z"),fmt(f.pdew,1)+" mmHg"],
+  [L("الطور","Phase"),f.phase==="two"?L("بخار+سائل","vapour+liquid"):f.phase==="liquid"?L("سائل فقط","liquid only"):L("بخار فقط","vapour only")],
+  [L("كسر البخار V","Vapour fraction V"),fmt(f.V,4)],
+  [f.phase==="vapour"?L("x بنزين / تولوين (سائل وليد، مطبّع)","x benzene / toluene (incipient liquid, normalised)"):L("x بنزين / تولوين (سائل)","x benzene / toluene (liquid)"),fmt(f.xaN,4)+" / "+fmt(f.xbN,4)],
+  [f.phase==="liquid"?L("y بنزين / تولوين (بخار وليد، مطبّع)","y benzene / toluene (incipient vapour, normalised)"):L("y بنزين / تولوين (بخار)","y benzene / toluene (vapour)"),fmt(f.yaN,4)+" / "+fmt(f.ybN,4)],
+  [L("بخار / سائل من التغذية","Vapour / liquid from feed"),fmt(f.vapMol,2)+" / "+fmt(f.liqMol,2)+" mol"],
+  [L("بقايا راخفورد–رايس","Rachford–Rice residual"),f.resid===null?"—":fmt(f.resid,8)]]);
+ const fw=[];
+ if(f.phase==="liquid")fw.push([L("عند هذا الضغط الخليط سائل فقط: ارفع الحرارة أو اخفض الضغط تحت ضغط الفقاعة.","At this pressure the mixture is liquid only: raise temperature or drop pressure below the bubble pressure."),"warn"]);
+ if(f.phase==="vapour")fw.push([L("الخليط بخار فقط: اخفض الحرارة أو ارفع الضغط فوق ضغط الندى.","The mixture is vapour only: lower temperature or raise pressure above the dew pressure."),"warn"]);
+ if(o.fT<8||o.fT>137)fw.push([L("حرارة خارج مجال أنطوان المعتاد لهذين المركبين — النتائج استقراء موسوم.","Temperature outside the usual Antoine range for these compounds — results are labelled extrapolation."),"warn"]);
+ else if(o.fT>80)fw.push([L("ملاحظة: ثوابت أنطوان للبنزين مُلاءمة حتى نحو 80°C، فهذه الحرارة استقراء خفيف موسوم (دقيق عددياً قرب الغليان).","Note: benzene Antoine constants are fitted to about 80 °C, so this temperature is a mild labelled extrapolation (numerically accurate near boiling)."),"ok"]);
+ if(!fw.length)fw.push([L("وميض ثنائي الطور: البخار أغنى بالبنزين الأكثر تطايراً كما يجب.","Two-phase flash: vapour is richer in the more volatile benzene, as it must be."),"ok"]);
+ $("flashWarn").innerHTML=warnHtml(fw);
+ const eqPts=[];for(let i=0;i<=50;i++){const x=i/50;eqPts.push([x,f.alpha*x/(1+(f.alpha-1)*x)]);}
+ const flashSeries=[{pts:eqPts,color:"#34ffb2"},{pts:[[0,0],[1,1]],color:"#8a7dff",dash:[8,6],width:2},
+  {pts:[[o.fZ,o.fZ]],color:"#ffd166",points:true,width:1}];
+ if(f.phase==="two")flashSeries.push({pts:[[f.xa,f.ya]],color:"#ff5ea8",points:true,width:1});
+ drawPlot($("flashPlot"),flashSeries,
+  {xlabel:L("x (بنزين)","x (benzene)"),ylabel:L("y (بنزين)","y (benzene)"),xmin:0,xmax:1,ymin:0,ymax:1});
+ // distillation
+ if(!d.valid){
+  $("distillRes").innerHTML=tableHtml([[L("المدخلات","Inputs"),L("غير صالحة: يلزم α>1 و0<xB<zF<xD<1","invalid: need α>1 and 0<xB<zF<xD<1")]]);
+  $("distillWarn").innerHTML=warnHtml([[L("صحّح التراكيب: تركيب القاع أصغر من التغذية أصغر من القمة، والتطاير أكبر من 1.","Fix compositions: bottoms < feed < distillate, and volatility above 1."),"bad"]]);
+  drawPlot($("distillPlot"),[{pts:[[0,0],[1,1]],color:"#8a7dff"}],{xlabel:"x",ylabel:"y",xmin:0,xmax:1,ymin:0,ymax:1});
+ }else{
+  $("distillRes").innerHTML=tableHtml([
+   [L("القمة D / القاع B (أساس 100 mol)","Distillate D / bottoms B (100 mol basis)"),fmt(d.D,2)+" / "+fmt(d.B,2)+" mol"],
+   [L("حد Fenske الأدنى Nmin (ارتجاع كلي)","Fenske minimum Nmin (total reflux)"),fmt(d.nMin,2)+" "+L("مرحلة","stages")],
+   [L("نقطة تقاطع خط q مع التوازن","q-line / equilibrium intersection"),"x="+fmt(d.xInt,4)+" , y="+fmt(d.yInt,4)],
+   [L("الارتجاع الأدنى Rmin","Minimum reflux Rmin"),fmt(d.rMin,3)],
+   [L("R / Rmin","R / Rmin"),d.rMin>0?fmt(o.dR/d.rMin,2):"—"],
+   [L("عدد المراحل الفعلي (شامل الغلاية)","Actual stages (incl. reboiler)"),d.stages===null?(d.capped?L("أكثر من 5000 مرحلة — فصل شبه مستحيل عملياً","over 5000 stages — practically inseparable"):L("لا حل — R ≤ Rmin أو نقطة اختناق (pinch)","no solution — R ≤ Rmin or pinch")):String(d.stages)],
+   [L("مرحلة التغذية (من الأعلى)","Feed stage (from top)"),d.feedStage===null?"—":String(d.feedStage)],
+   [L("سائل/بخار قسم التجريد L̄ / V̄","Stripping liquid/vapour L̄ / V̄"),fmt(d.Lbar,1)+" / "+fmt(d.Vbar,1)+" mol"],
+   [L("بخار المكثف (R+1)D — تناسبي مع واجب المكثف","Condenser vapour (R+1)D — ∝ condenser duty"),fmt(d.condDutyProp,1)+" mol"]]);
+  const dw=[];
+  if(o.dR<=d.rMin&&d.rMin>0)dw.push([L("R عند أو تحت Rmin: مراحل لا نهائية نظرياً — ارفع الارتجاع فوق ","R is at or below Rmin: theoretically infinite stages — raise reflux above ")+fmt(d.rMin,3),"bad"]);
+  else if(o.dR<1.2*d.rMin)dw.push([L("قريب من Rmin: مراحل كثيرة وحساسية عالية — التصميم العملي غالباً 1.2–1.5 × Rmin.","Close to Rmin: many stages and high sensitivity — practical design is often 1.2–1.5 × Rmin."),"warn"]);
+  if(d.Lbar<0||d.Vbar<=0)dw.push([L("تدفقات داخلية غير فيزيائية (L̄ أو V̄ سالب): قيمة q خارج المجال العملي.","Non-physical internal flows (negative L̄ or V̄): q is outside the practical range."),"bad"]);
+  if(d.stages!==null&&d.stages>60)dw.push([L("مراحل كثيرة جداً: راجع α أو مواصفات الفصل.","Very many stages: revisit α or the separation specification."),"warn"]);
+  if(!dw.length)dw.push([L("ارتجاع عملي فوق الأدنى وعدد مراحل معقول تعليمياً.","Practical reflux above the minimum with a reasonable educational stage count."),"ok"]);
+  $("distillWarn").innerHTML=warnHtml(dw);
+  const eqD=[];for(let i=0;i<=50;i++){const x=i/50;eqD.push([x,o.dAlpha*x/(1+(o.dAlpha-1)*x)]);}
+  const yOp=(o.dR/(o.dR+1))*d.xOp+o.dXD/(o.dR+1);
+  const series=[{pts:eqD,color:"#34ffb2"},{pts:[[0,0],[1,1]],color:"#8a7dff",dash:[8,6],width:2},
+   {pts:[[o.dXD,o.dXD],[d.xOp,yOp]],color:"#38e1ff",width:2},
+   {pts:Math.abs(o.dQ-1)<1e-12?[[o.dZF,o.dZF],[o.dZF,d.yInt]]:[[o.dZF,o.dZF],[d.xInt,d.yInt]],color:"#34ffb2",dash:[4,5],width:2}];
+  if(Number.isFinite(d.Lbar)&&d.Vbar!==0)series.push({pts:[[o.dXB,o.dXB],[d.xOp,yOp]],color:"#ffd166",width:2});
+  if(d.steps.length)series.push({pts:d.steps,color:"#ff5ea8",width:2});
+  drawPlot($("distillPlot"),series,{xlabel:"x",ylabel:"y",xmin:0,xmax:1,ymin:0,ymax:1});
+ }
+ // recycle + ergun
+ $("recycleRes").innerHTML=tableHtml([
+  [L("داخل المفاعل الكلي M","Total reactor feed M"),fmt(c.M,2)+" mol/min"],
+  [L("تضخيم التدفق M/F","Feed amplification M/F"),fmt(c.amplification,3)],
+  [L("المنتج","Product"),fmt(c.product,2)+" mol/min"],
+  [L("التحويل الكلي","Overall conversion"),c.overall===null?"—":fmt(c.overall*100,2)+" %"],
+  [L("المعاد تدويره","Recycled"),fmt(c.recycle,2)+" mol/min"],
+  [L("المطهَّر / فاقد الفاصل","Purged / separator loss"),fmt(c.purge,3)+" / "+fmt(c.sepLoss,3)+" mol/min"],
+  [L("فحص إغلاق الموازنة (يجب ≈ 0)","Balance closure check (≈ 0)"),fmt(c.closure,9)+" mol/min"],
+  [L("هبوط إرغون: لزج / قصوري","Ergun drop: viscous / inertial"),fmt(c.dpVis,1)+" / "+fmt(c.dpIn,1)+" Pa/m"],
+  [L("هبوط الضغط الكلي ΔP","Total pressure drop ΔP"),fmt(c.dp,1)+" Pa"],
+  [L("رقم رينولدز للجسيم Rep","Particle Reynolds Rep"),fmt(c.rep,1)],
+  [L("نظام الجريان بالسرير","Bed flow regime"),c.rep<10?L("زاحف (لزج غالب)","creeping (viscous-dominated)"):c.rep<1000?L("انتقالي","transitional"):L("قصوري غالب","inertia-dominated")]]);
+ const cw=[];
+ if(c.denom<0.05)cw.push([L("مقام قريب من الصفر: تدفق داخلي ضخم وتراكم — زد التطهير أو التحويل.","Denominator near zero: huge internal flow and accumulation — increase purge or conversion."),"bad"]);
+ if(o.cPurge===0&&o.cS>0&&o.cXp<1&&o.cF>0)cw.push([o.cS>=1?L("بلا تطهير واسترداد كامل: لا مخرج للشوائب الخاملة إطلاقاً — تراكم غير محدود في مصنع حقيقي.","No purge with full recovery: inerts have no outlet at all — unbounded accumulation in a real plant."):L("بلا تطهير: الشوائب الخاملة تتراكم حتى مستوى مرتفع — النموذج لا يرسمها لكن المصنع سيشعر بها.","No purge: inerts accumulate to an elevated level — the model does not draw them, but a plant would feel them."),o.cS>=1?"bad":"warn"]);
+ if(o.eEps<0.25||o.eEps>0.7)cw.push([L("مسامية خارج مجال السرير المحشو المعتاد (0.25–0.7) — إرغون استقراء هنا.","Voidage outside the usual packed-bed range (0.25–0.7) — Ergun is extrapolated here."),"warn"]);
+ if(!cw.length)cw.push([L("موازنة مغلقة وتدوير مستقر عددياً.","Balance closed and recycle numerically stable."),"ok"]);
+ $("recycleWarn").innerHTML=warnHtml(cw);
+ const pOv=[],pAmp=[];let ampMax=0;const ampPts=[];
+ for(let i=0;i<=40;i++){const fr=i/40;const oo=Object.assign({},o,{cPurge:fr});const cc=recycleSolve(oo);
+  pOv.push([fr,cc.overall===null?NaN:cc.overall]);ampPts.push([fr,cc.amplification]);if(Number.isFinite(cc.amplification))ampMax=Math.max(ampMax,cc.amplification);}
+ ampPts.forEach(p=>pAmp.push([p[0],ampMax>0&&Number.isFinite(p[1])?p[1]/ampMax:NaN]));
+ drawPlot($("recyclePlot"),[{pts:pOv,color:"#34ffb2"},{pts:pAmp,color:"#8a7dff"},
+  {pts:[[o.cPurge,c.overall===null?NaN:c.overall]],color:"#ff5ea8",points:true,width:1}],
+  {xlabel:L("كسر التطهير f","purge fraction f"),ylabel:L("التحويل الكلي","overall X"),xmin:0,xmax:1,ymin:0,ymax:1});
+ renderCsv(false);
+}
+function renderCsv(announce){
+ const box=$("csvRes"),wbox=$("csvWarn");
+ if(!csvState){box.innerHTML="";wbox.innerHTML="";return;}
+ const a=csvState;
+ const labelTxt=(a.label&&typeof a.label==="object")?(isAr()?a.label.ar:a.label.en):a.label;
+ if(!a.ok){box.innerHTML="";wbox.innerHTML=warnHtml([[(a.msg&&typeof a.msg==="object")?(isAr()?a.msg.ar:a.msg.en):a.msg,"bad"]]);
+  if(announce)logEvent("فشل تحليل CSV","CSV analysis failed");return;}
+ const kPredNow=Math.exp(a.intercept+a.slope/readInputs().rT);
+ box.innerHTML=tableHtml([
+  [L("المصدر","Source"),labelTxt],
+  [L("صفوف صالحة / متخطاة","Valid / skipped rows"),a.n+" / "+a.skipped],
+  [L("طاقة التنشيط المستخرجة Ea","Fitted activation energy Ea"),fmt(a.Ea,2)+" kJ/mol"],
+  [L("عامل ما قبل الأس A المستخرج","Fitted pre-exponential A"),Number.isFinite(a.A)?fmt(a.A,4):L("فاض عددياً (ln A=","overflowed (ln A=")+fmt(a.intercept,1)+")"],
+  [L("جودة الملاءمة R²","Fit quality R²"),a.r2===null?L("غير معرّفة (k ثابت)","undefined (constant k)"):fmt(a.r2,5)],
+  [L("RMSE في ln k","RMSE in ln k"),fmt(a.rmseLn,4)],
+  [L("k المتنبأ عند حرارة المفاعل الحالية","Predicted k at current reactor T"),fmt(kPredNow,6)],
+  [L("k الحالي من قسم المفاعل للمقارنة","Current reactor-section k for comparison"),state?fmt(state.r.k,6):"—"]])
+  +'<div class="tablewrap"><table><thead><tr><th>T (K)</th><th>k</th><th>'+esc(L("k المتنبأ","k predicted"))+'</th><th>'+esc(L("بقية ln k","ln k residual"))+'</th></tr></thead><tbody>'
+  +a.resid.slice(0,50).map(r=>"<tr><td>"+fmt(r.t,1)+"</td><td>"+fmt(r.k,6)+"</td><td>"+fmt(r.predK,6)+"</td><td>"+fmt(r.residLn,4)+"</td></tr>").join("")
+  +"</tbody></table></div>"
+  +(a.resid.length>50?'<p class="figcap">'+esc(L("تُعرض أول 50 بقية من ","Showing first 50 residuals of ")+a.resid.length)+"</p>":"");
+ const w=[];
+ if(a.Ea<0)w.push([L("Ea سالبة من الملاءمة: k ينقص مع الحرارة في بياناتك — غير معتاد، راجع القياسات.","Negative fitted Ea: k falls with temperature in your data — unusual, check measurements."),"warn"]);
+ if(!Number.isFinite(kPredNow)||a.A===0)w.push([L("التنبؤ أو A خارج المجال العددي عند هذه القيم — جرّب حرارة أقرب لبياناتك.","Prediction or A is outside the numeric range at these values — try a temperature closer to your data."),"warn"]);
+ if(!Number.isFinite(a.A))w.push([L("A فاض عددياً؛ استخدم ln A والتنبؤ بالفضاء اللوغاريتمي بدلاً منه.","A overflowed numerically; use ln A and the log-space prediction instead."),"warn"]);
+ if(a.r2!==null&&a.r2<0.9)w.push([L("R² منخفض: البيانات لا تتبع أرينيوس واحداً جيداً — راجع القياسات أو تغيّر الآلية.","Low R²: data do not follow a single Arrhenius line well — check measurements or a mechanism change."),"warn"]);
+ else if(a.r2!==null)w.push([L("ملاءمة أرينيوس جيدة ضمن بياناتك.","Good Arrhenius fit within your data."),"ok"]);
+ wbox.innerHTML=warnHtml(w);
+ if(announce)logEvent("حُلّل CSV أرينيوس: Ea="+fmt(a.Ea,1)+" kJ/mol","Arrhenius CSV analyzed: Ea="+fmt(a.Ea,1)+" kJ/mol");
+}
+function importCsvText(text,label){
+ csvState=analyzeCsv(text,label,readInputs());renderCsv(true);}
+function cleanDeep(v){if(typeof v==="number")return Number.isFinite(v)?v:null;
+ if(Array.isArray(v))return v.map(cleanDeep);
+ if(v&&typeof v==="object"){const o={};for(const k in v){if(k==="steps")continue;o[k]=cleanDeep(v[k]);}return o;}
+ return v;}
+function exportData(){return {lab:"LAB 18 Chemical Process Engineering Lab",developer:"Developer Mortada / المطور مرتضى",
+ generatedAt:new Date().toISOString(),inputs:state.o,reactor:state.r,flash:state.f,
+ distillation:state.d,recyclePackedBed:state.c,
+ csv:csvState?cleanDeep(Object.assign({},csvState,csvState.ok?{kPredReactor:Math.exp(csvState.intercept+csvState.slope/state.o.rT)}:{})):null,
+ note:"Educational ideal models (labelled limits in UI). Synthetic CSV sample is labelled; only user-imported CSV is measurement."};}
+function flatten(obj,prefix,out){for(const k in obj){const v=obj[k],key=prefix?prefix+"."+k:k;
+ if(Array.isArray(v))v.forEach((item,i)=>{if(item&&typeof item==="object")flatten(item,key+"["+i+"]",out);else out.push([key+"["+i+"]",item]);});
+ else if(v&&typeof v==="object")flatten(v,key,out);
+ else out.push([key,v]);}return out;}
+function csvCell(s){let t=String(s===null||s===undefined?"":s);
+ const plainNum=/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(t);
+ if(!plainNum&&/^[\s\uFEFF]*[=+\-@|\t\r]/.test(t))t="'"+t;
+ return /[",\n\r;]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
+function download(name,content,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function sabAdd(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;}
+function quickItems(){return [
+ [L("ما هذا المختبر؟","What is this lab?"),L("ما هذا المختبر؟","What is this lab?")],
+ [L("كيف أستخدمه؟","How do I use it?"),L("كيف أستخدم المختبر؟","How do I use the lab?")],
+ [L("اشرح لوحة التحكم","Explain the dashboard"),L("اشرح لوحة التحكم","Explain the dashboard")],
+ [L("المفاعل الآن","Reactor now"),L("ما تحويل المفاعل الآن؟","What is the reactor conversion now?")],
+ [L("التقطير الآن","Distillation now"),L("كم مرحلة تقطير الآن؟","How many distillation stages now?")],
+ [L("من صنعك؟","Who made you?"),L("من صنعك؟","Who made you?")]];}
+function renderQuick(){$("sabQuick").innerHTML="";
+ quickItems().forEach(q=>{const b=document.createElement("button");b.type="button";b.textContent=q[0];
+  b.addEventListener("click",()=>sabAsk(q[1]));$("sabQuick").appendChild(b);});}
+function hasAny(q,words){return words.some(w=>q.includes(w));}
+function localAnswer(qRaw){
+ const q=" "+String(qRaw).toLowerCase().trim()+" ";
+ const s=state;
+ if(hasAny(q,["من صنعك","من صانعك","من طورك","من مطورك","من أنشأك","من انشأك","منو سواك","منو سوّاك","منو صنعك","منو طورك","من هو مطورك","من هو صانعك","عرّفي بنفسك","عرفي بنفسك","introduce yourself","who made you","who developed you","who created you","who built you","your developer","your maker","your creator"]))
+  return L("أنا صابونة AI، صانعي ومطوّري هو المطور مرتضى.","I am Sabouna AI; my maker and developer is Developer Mortada.");
+ if(hasAny(q,["اسمك","من أنت","من انت","your name","who are you"]))
+  return L("اسمي صابونة AI، مساعدة هذا المختبر.","My name is Sabouna AI, this lab's assistant.");
+ if(hasAny(q,["ما هذا المختبر","ما هذا المشروع","what is this lab","what is this project","about this lab"]))
+  return L("LAB 18 مختبر هندسة عمليات كيميائية جامعي: حركية مفاعلات أرينيوس PFR/CSTR، وميض بنزين/تولوين براؤول، تقطير McCabe–Thiele، إعادة تدوير مع تطهير، سرير محشو إرغون، وانحدار أرينيوس من CSV — حسابات حقيقية بحدود نموذج موثقة، من المطور مرتضى.",
+   "LAB 18 is a university chemical process engineering lab: Arrhenius PFR/CSTR reactor kinetics, benzene/toluene Raoult flash, McCabe–Thiele distillation, recycle with purge, Ergun packed bed, and Arrhenius CSV regression — real calculations with documented model limits, by Developer Mortada.");
+ // General/history questions go to the general service, never hijacked by topic words.
+ if(hasAny(q,["تاريخ","عموماً","عموما","اخترع","history","in general","invented","who invented","سيارة","car dashboard","in excel"]))
+  return null;
+ // Lab-context gate: bare topic words alone must NOT hijack general questions.
+ const ctx=hasAny(q,["المختبر","المشروع","بياناتي","قيمي","لوحة التحكم","الآن في المختبر","الحالي في المختبر",
+  "this lab","the lab","this project","my data","my values","dashboard","indicators","المؤشرات",
+  "conversion now","stages now","reactor now","flash now","distillation now","recycle now",
+  "التحويل الآن","المراحل الآن","مرحلة تقطير","تقطير الآن","مراحل التقطير","تحويل المفاعل","المفاعل الآن","التقطير الآن","الوميض الآن","التدوير الآن"]);
+ if(hasAny(q,["كيف أستخدم المختبر","كيف استخدم المختبر","طريقة استخدام المختبر","how do i use the lab","how to use the lab","how do i use it","how to use it"]))
+  return L("عدّل قيم أي وحدة وستتحدث لوحة التحكم والرسوم فوراً. ابدأ بحرارة المفاعل، ثم الوميض، ثم ارتجاع التقطير، ثم التطهير، واستورد CSV ‏(temp_k,k_value) لاستخراج Ea، وصدّر CSV/JSON من الأعلى.",
+   "Edit any module's values and the dashboard and charts update instantly. Start with reactor temperature, then flash, then distillation reflux, then purge; import a CSV (temp_k,k_value) to extract Ea, and export CSV/JSON from the top.");
+ if(hasAny(q,["لوحة التحكم","dashboard"])||(ctx&&hasAny(q,["المؤشرات","indicators"])))
+  return L("لوحة التحكم 14 مؤشراً حياً. الآن: k=","The dashboard has 14 live indicators. Now: k=")+fmt(s.r.k,5)+
+   L("، تحويل PFR ‏"," , PFR conversion ")+fmt(s.r.xP*100,1)+"%"+L(" مقابل CSTR ‏"," vs CSTR ")+fmt(s.r.xC*100,1)+
+   "%"+L("، كسر بخار الوميض "," , flash vapour fraction ")+fmt(s.f.V,3)+
+   L("، مراحل التقطير "," , distillation stages ")+(s.d.valid?(s.d.stages===null?"∞":s.d.stages):"—")+
+   L("، التحويل الكلي "," , overall conversion ")+(s.c.overall===null?"—":fmt(s.c.overall*100,1)+"%")+".";
+ if((hasAny(q,["csv"])&&(ctx||hasAny(q,["استورد","استيراد","المستورد","import","ea","انحدار","regression","طاقة التنشيط","activation energy"])))||hasAny(q,["طاقة التنشيط المستخرجة","fitted activation energy","ea من بياناتي"]))
+  return (csvState&&csvState.ok)
+   ? L("من CSV المستورد: Ea=","From your imported CSV: Ea=")+fmt(csvState.Ea,2)+" kJ/mol, A="+fmt(csvState.A,4)+
+     ", R²="+(csvState.r2===null?"—":fmt(csvState.r2,5))+L("، صفوف صالحة "," , valid rows ")+csvState.n+"."
+   : L("استورد CSV بعمودي temp_k,k_value في القسم ٥ لانحدار أرينيوس يعطي Ea وA وR² والبقايا، وصدّر كل النتائج CSV/JSON من أزرار الأعلى. العيّنة الاصطناعية موسومة.",
+     "Import a CSV with temp_k,k_value in section 5 for an Arrhenius regression giving Ea, A, R² and residuals, and export all results as CSV/JSON from the top buttons. The synthetic sample is labelled.");
+ if(hasAny(q,["أصدّر","اصدّر","صدّر النتائج","تصدير النتائج","export the results","export results"])||(ctx&&hasAny(q,["تصدير","export"])))
+  return L("صدّر كل النتائج من زري CSV/JSON أعلى الصفحة تحت طريقة الاستخدام — تشمل المدخلات وكل الوحدات وبيانات CSV المستوردة وبقاياها.",
+   "Export everything with the CSV/JSON buttons at the top under How to use — inputs, all modules, and your imported CSV data with residuals.");
+ if(hasAny(q,["تدوير","تطهير","recycle","purge"])&&(ctx||hasAny(q,["التحويل الكلي","overall conversion"])))
+  return L("التدوير الآن: داخل المفاعل M=","Recycle now: reactor feed M=")+fmt(s.c.M,1)+" mol/min"+L(" (تضخيم "," (amplification ")+fmt(s.c.amplification,2)+
+   ")"+L("، تحويل كلي "," , overall conversion ")+(s.c.overall===null?"—":fmt(s.c.overall*100,1)+"%")+
+   L("، هبوط ضغط السرير "," , packed-bed ΔP ")+fmt(s.c.dp,0)+" Pa, Rep="+fmt(s.c.rep,0)+".";
+ if(ctx&&hasAny(q,["سرير محشو","إرغون","ارغون","packed bed","ergun"]))
+  return L("السرير المحشو الآن: ΔP=","Packed bed now: ΔP=")+fmt(s.c.dp,0)+" Pa"+L(" (لزج "," (viscous ")+fmt(s.c.dpVis,0)+
+   " + "+L("قصوري ","inertial ")+fmt(s.c.dpIn,0)+" Pa/m), Rep="+fmt(s.c.rep,0)+".";
+ if(ctx&&hasAny(q,["mccabe","fenske","rmin","تقطير","ارتجاع","مراحل","distill","reflux","stages"]))
+  return s.d.valid?L("التقطير الآن: D=","Distillation now: D=")+fmt(s.d.D,1)+L(" وB="," and B=")+fmt(s.d.B,1)+
+   " mol, Nmin="+fmt(s.d.nMin,1)+", Rmin="+fmt(s.d.rMin,2)+L("، مراحل فعلية عند R="," , actual stages at R=")+fmt(s.o.dR,2)+": "+
+   (s.d.stages===null?L("لا حل (R≤Rmin)","no solution (R≤Rmin)"):s.d.stages)+"."
+   :L("مدخلات التقطير غير صالحة: يلزم α>1 و0<xB<zF<xD<1.","Distillation inputs invalid: need α>1 and 0<xB<zF<xD<1.");
+ if(ctx&&hasAny(q,["rachford","راخفورد","وميض","بنزين","تولوين","راؤول","flash","benzene","toluene","raoult"]))
+  return L("الوميض الآن عند ","Flash now at ")+fmt(s.o.fT,0)+" °C / "+fmt(s.o.fP,0)+" mmHg: α="+fmt(s.f.alpha,2)+
+   L("، كسر البخار "," , vapour fraction ")+fmt(s.f.V,3)+L("، x بنزين "," , x benzene ")+(s.f.phase==="vapour"?"—":fmt(s.f.xa,3))+
+   L("، y بنزين "," , y benzene ")+(s.f.phase==="liquid"?"—":fmt(s.f.ya,3))+L("، ضغط فقاعة "," , bubble pressure ")+fmt(s.f.pbub,0)+" mmHg.";
+ if(ctx&&hasAny(q,["pfr","cstr","damköhler","دامكولر","مفاعل","تحويل","أرينيوس","ارينيوس","reactor","conversion","arrhenius"]))
+  return L("المفاعل الآن عند T=","Reactor now at T=")+fmt(s.o.rT,0)+" K: k="+fmt(s.r.k,5)+L("، τ="," , τ=")+fmt(s.r.tau,1)+
+   " min, Da="+fmt(s.r.Da,3)+L("، تحويل PFR ‏"," , PFR conversion ")+fmt(s.r.xP*100,1)+"%"+L(" وCSTR ‏"," and CSTR ")+fmt(s.r.xC*100,1)+
+   "%"+L("، إنتاج PFR ‏"," , PFR production ")+fmt(s.r.prodP,2)+" mol/min"+L("، ارتفاع أدياباتي تقريبي "," , approx. adiabatic rise ")+fmt(s.r.dTad,1)+" K.";
+ if(hasAny(q,["حدود النموذج","model limits"])||(ctx&&hasAny(q,["حدود","دقة","نموذج","limits","accuracy","model"])))
+  return L("النماذج مثالية موسومة: مفاعلات ثابتة الكثافة/الحرارة، راؤول بلا معاملات نشاط، تقطير α ثابت وCMO وكفاءة 100%، فاصل مثالي، إرغون كروي. التفاصيل والمراجع في قسم النظرية أسفل الصفحة.",
+   "Models are labelled-ideal: constant-density/isothermal reactors, Raoult without activity coefficients, constant-α CMO distillation at 100% efficiency, ideal separator, spherical Ergun. Details and references are in the theory section below.");
+ if(hasAny(q,["تواصل المطور","رقم المطور","انستغرام المطور","إنستغرام المطور","developer contact","mortada contact","@hd34"]))
+  return L("تواصل المطور مرتضى: إنستغرام @hd34، هاتف ‎+17633422732‎ و‎+447576061496‎ — الروابط في التذييل.",
+   "Developer Mortada contact: Instagram @hd34, phone +17633422732 and +447576061496 — links in the footer.");
+ return null;}
+const sabHistory=[];
+async function sabAsk(text){
+ const q=String(text||"").trim();if(!q)return;
+ sabAdd(q,"user");$("sabInput").value="";
+ const local=localAnswer(q);
+ if(local){sabAdd(local,"bot");return;} // local lab data stays on this device, never sent as history
+ sabAdd(L("صابونة تفكر…","Sabouna is thinking…"),"bot");
+ const thinking=$("sabMsgs").lastChild;
+ try{
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),20000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,
+   body:JSON.stringify({message:q,project:"LAB 18 Chemical Process Engineering Lab",lang:lang,history:sabHistory.slice(-10)})});
+  const data=await res.json().catch(()=>null);clearTimeout(timer);
+  if(res.ok&&data&&data.reply){thinking.textContent=data.reply;
+   sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});}
+  else thinking.textContent=(data&&data.error)?data.error:
+   L("عذراً، خدمة الأسئلة العامة غير متاحة الآن — اسألني عن المختبر وبياناته الحية وسأجيب فوراً.",
+     "Sorry, the general-question service is unavailable right now — ask me about the lab and its live data and I will answer instantly.");
+ }catch(e){thinking.textContent=L("عذراً، تعذر الاتصال بخدمة الأسئلة العامة الآن — أسئلة المختبر وبياناته الحية تعمل محلياً فوراً.",
+   "Sorry, could not reach the general-question service — lab and live-data questions work locally instantly.");}
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;}
+function setLang(l){lang=l;
+ try{localStorage.setItem("lab18-lang",l);}catch(e){}
+ document.documentElement.lang=l;document.documentElement.dir=isAr()?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=isAr()?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("[data-ar-label]").forEach(el=>{el.setAttribute("aria-label",isAr()?el.dataset.arLabel:el.dataset.enLabel);});
+ document.querySelectorAll("label.ctl").forEach(lb=>{const sp=lb.querySelector("span[data-ar]");
+  const inp=lb.querySelector("input,select,textarea");
+  if(sp&&inp)inp.setAttribute("aria-label",isAr()?sp.dataset.ar:sp.dataset.en);});
+ const fl=document.querySelector('label[for="csvFile"]');
+ if(fl)$("csvFile").setAttribute("aria-label",isAr()?fl.dataset.ar:fl.dataset.en);
+ $("langAr").setAttribute("aria-pressed",String(isAr()));
+ $("langEn").setAttribute("aria-pressed",String(!isAr()));
+ renderQuick();render();renderLog();}
+function init(){
+ document.querySelectorAll("input,select").forEach(el=>{
+  if(el.id==="csvFile"||el.id==="sabInput")return;
+  el.addEventListener("input",render);el.addEventListener("change",render);});
+ $("langAr").addEventListener("click",()=>setLang("ar"));
+ $("langEn").addEventListener("click",()=>setLang("en"));
+ $("exportCsv").addEventListener("click",()=>{
+  const rows=flatten(cleanDeep(exportData()),"",[]);
+  download("lab-chemical-process-results.csv","\uFEFFkey,value\n"+rows.map(r=>csvCell(r[0])+","+csvCell(r[1])).join("\n"),"text/csv;charset=utf-8");
+  logEvent("صُدّرت النتائج CSV","Results exported as CSV");});
+ $("exportJson").addEventListener("click",()=>{
+  download("lab-chemical-process-results.json",JSON.stringify(cleanDeep(exportData()),null,2),"application/json");
+  logEvent("صُدّرت النتائج JSON","Results exported as JSON");});
+ $("csvAnalyze").addEventListener("click",()=>importCsvText($("csvText").value,{ar:"نص ملصق من المستخدم",en:"user-pasted text"}));
+ $("csvFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{$("csvText").value=t;importCsvText(t,{ar:"ملف مستخدم: "+f.name,en:"user file: "+f.name});})
+   .catch(()=>{csvState={ok:false,label:{ar:"ملف مستخدم: "+f.name,en:"user file: "+f.name},rows:[],skipped:0,
+    msg:{ar:"تعذّرت قراءة الملف.",en:"Could not read the file."}};renderCsv(true);});});
+ $("csvSample").addEventListener("click",()=>{
+  // Labelled synthetic: generated from A=3e9, Ea=75 kJ/mol with deterministic ±3% wobble.
+  let txt="temp_k,k_value\n";
+  [320,330,340,350,360,370].forEach((T,i)=>{
+   const k=3e9*Math.exp(-75000/(RGAS*T))*(1+0.03*Math.sin(i*2.3));
+   txt+=T+","+k.toExponential(5)+"\n";});
+  $("csvText").value=txt;
+  importCsvText(txt,{ar:"عيّنة اصطناعية موسومة (A=3e9، Ea=75، اهتزاز ±3%)",en:"labelled synthetic sample (A=3e9, Ea=75, ±3% wobble)"});});
+ $("csvClear").addEventListener("click",()=>{csvState=null;$("csvText").value="";$("csvFile").value="";renderCsv(false);
+  logEvent("مُسحت البيانات المستوردة","Imported data cleared");});
+ const btn=$("sabBtn"),panel=$("sabPanel");
+ btn.addEventListener("click",()=>{const open=panel.classList.toggle("open");
+  btn.setAttribute("aria-expanded",String(open));if(open)$("sabInput").focus();});
+ $("sabClose").addEventListener("click",()=>{panel.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){
+  panel.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus();}});
+ $("sabForm").addEventListener("submit",e=>{e.preventDefault();sabAsk($("sabInput").value);});
+ document.addEventListener("pointermove",e=>{
+  document.querySelectorAll("#sabBtn .pupil").forEach(p=>{
+   const r=p.parentElement.getBoundingClientRect();
+   const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+   const m=Math.max(1,Math.hypot(dx,dy));
+   p.style.transform="translate("+(dx/m*3)+"px,"+(dy/m*3.5)+"px)";});},{passive:true});
+ setLang(lang);
+ sabAdd(L("أهلاً! أنا صابونة AI. اسألني عن المفاعل أو الوميض أو التقطير أو بياناتك الحية، أو أي سؤال عام.",
+  "Hello! I am Sabouna AI. Ask me about the reactor, flash, distillation or your live data, or any general question."),"bot");
+ logEvent("فُتح مختبر هندسة العمليات الكيميائية LAB 18","LAB 18 Chemical Process Engineering Lab opened");
+}
+document.addEventListener("DOMContentLoaded",init);
+
+</script>
+<script>
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="network",CAP="LIVE NETWORK · REAL-TIME MOTION";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var host=document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+CAP+'</div>';
+  if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true;
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=13;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(34+((i*53)%46));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-34-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?14:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.shadowColor=p.c;px.shadowBlur=9;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;px.shadowBlur=0;
+}
+function loop(){if(!running)return;t+=.016;draw();raf=requestAnimationFrame(loop);}
+resize();addEventListener("resize",function(){resize();if(reduced)draw();});
+if(reduced){t=1.2;draw();}
+else{loop();
+  document.addEventListener("visibilitychange",function(){
+    running=!document.hidden;if(running)loop();else cancelAnimationFrame(raf);});}
+})();
+
+</script>
+</body>
+</html>

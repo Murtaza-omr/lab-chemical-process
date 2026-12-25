@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 18 — Chemical Process Engineering Lab"
+abstract: "Interactive bilingual university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): Arrhenius reactor kinetics with analytical PFR/CSTR/batch conversion, benzene/toluene Raoult flash with Rachford-Rice, McCabe-Thiele binary distillation with Fenske and minimum reflux, recycle-with-purge material balance, Ergun packed-bed pressure drop, and Arrhenius CSV regression. All values computed live with documented model limits."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://murtaza-omr.github.io/lab-chemical-process/"
+repository-code: "https://github.com/Murtaza-omr/lab-chemical-process"
+license: MIT
+keywords:
+  - chemical engineering
+  - reactor kinetics
+  - Arrhenius
+  - vapour-liquid equilibrium
+  - distillation
+  - McCabe-Thiele
+  - recycle
+  - Ergun equation
